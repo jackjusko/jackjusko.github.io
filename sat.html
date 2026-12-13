@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171326">
-  <title>Jack &amp; Avantika's Fun Friday</title>
+  <title>Jack &amp; Avantika's Fun Saturday Evening</title>
   <style>
     :root {
       color-scheme: dark;
@@ -216,9 +216,9 @@
 <body>
   <main class="page-shell">
     <header class="hero">
-      <div class="eyebrow">✦ Friday night, officially ✦</div>
-      <h1>Jack <span class="amp">&amp;</span> Avantika's<br>Fun Friday</h1>
-      <p>A tiny night-in festival, full of questionable choices and excellent company. Spin the wheel and let Friday decide.</p>
+      <div class="eyebrow">✦ Saturday evening, officially ✦</div>
+      <h1>Jack <span class="amp">&amp;</span> Avantika's<br>Fun Saturday Evening</h1>
+      <p>A tiny night-in festival, full of questionable choices and excellent company. Spin the wheel and let Saturday evening decide.</p>
       <div class="hero-sparkles" aria-hidden="true">✦　✧　✦　✧　✦</div>
       <nav class="jump-row" aria-label="Jump to a section">
         <button type="button" data-scroll="spinner">🎡 Spin the night</button>
@@ -231,7 +231,7 @@
 
     <section class="section" id="spinner" aria-labelledby="spinner-title">
       <div class="section-heading">
-        <h2 id="spinner-title">The Friday-night spinner</h2>
+        <h2 id="spinner-title">The Saturday-evening spinner</h2>
         <p>Mario has 40% of the wheel, films have 40%, and “Eat a snacky” has 20%.</p>
       </div>
       <div class="spinner-panel">
@@ -239,13 +239,13 @@
           <div class="wheel-wrap" aria-label="Activity spinner">
             <div class="pointer" aria-hidden="true"></div>
             <svg id="wheel" viewBox="0 0 300 300" role="img" aria-labelledby="wheel-title wheel-desc">
-              <title id="wheel-title">Friday night activity spinner</title>
+              <title id="wheel-title">Saturday evening activity spinner</title>
               <desc id="wheel-desc">Four tenths of the wheel is Mario, four tenths is unpicked short films, and two tenths is snacky.</desc>
               <g id="wheel-slices"></g>
               <circle class="wheel-rim" cx="150" cy="150" r="143"></circle>
               <circle class="hub" cx="150" cy="150" r="39"></circle>
-              <text class="hub-text" x="150" y="147">FRIDAY</text>
-              <text class="hub-text" x="150" y="163">NIGHT</text>
+              <text class="hub-text" x="150" y="147">SATURDAY</text>
+              <text class="hub-text" x="150" y="163">EVENING</text>
             </svg>
           </div>
           <p class="under-wheel">Wheel odds</p>
@@ -260,7 +260,7 @@
           <div class="winner" id="winner" aria-live="polite">
             <div class="winner-label">The next move</div>
             <div class="winner-title" id="winner-title">The wheel is warming up…</div>
-            <p class="winner-note" id="winner-note">Your Friday-night fate will show up here.</p>
+            <p class="winner-note" id="winner-note">Your Saturday-evening fate will show up here.</p>
           </div>
           <div class="history-panel">
             <div class="history-head"><strong>Already picked</strong><button class="reset-button" id="reset-button" type="button">Reset the night</button></div>
@@ -314,7 +314,7 @@
     <section class="section" id="snacky" aria-labelledby="snacky-title">
       <div class="snack-card">
         <div class="snack-emoji" aria-hidden="true">🍿</div>
-        <div><h3 id="snacky-title">Eat a snacky</h3><p>Any snack. One (1) snacky. A very serious Friday-night activity. It can come up again.</p><span class="status-text" id="snacky-count">Snacky stays in the 20% slice.</span></div>
+        <div><h3 id="snacky-title">Eat a snacky</h3><p>Any snack. One (1) snacky. A very serious Saturday-evening activity. It can come up again.</p><span class="status-text" id="snacky-count">Snacky stays in the 20% slice.</span></div>
         <button class="pick-button" data-pick-id="snacky" type="button">Pick this snacky</button>
       </div>
     </section>
@@ -408,7 +408,7 @@
       const isSnacky = option.id === "snacky";
       const count = Number(state.picks[option.id] || 1);
       document.getElementById("winner-title").textContent = isMario ? `Super Mario Bros. Wii · Round ${count}` : isSnacky ? `Eat a snacky · Round ${count}` : option.title;
-      document.getElementById("winner-note").textContent = option.note || option.desc || "A very good Friday-night choice.";
+      document.getElementById("winner-note").textContent = option.note || option.desc || "A very good Saturday-evening choice.";
       const currentLink = document.getElementById("winner-link");
       if (currentLink) currentLink.remove();
       if (option.href) {
