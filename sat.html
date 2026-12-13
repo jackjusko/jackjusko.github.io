@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171326">
-  <title>Jack &amp; Avantika's Fun Saturday</title>
+  <title>Jack &amp; Avantika's Fun Friday</title>
   <style>
     :root {
       color-scheme: dark;
@@ -279,7 +279,7 @@
           <span class="game-tag">🍄 The Mushroom Kingdom checkpoint</span>
           <h2 id="mario-title">Mario time!</h2>
           <p>Team up, bonk a few blocks, and carry on to the next level. Mario gets a permanent seat on the spinner, so another round can always come up.</p>
-          <button class="action-button" id="play-mario" type="button">🎮 Play Super Mario Bros. Wii!</button>
+          <a class="action-button" id="play-mario" href="https://bedford-captured-tcp-pacific.trycloudflare.com/" target="_blank" rel="noopener">🎮 Play Super Mario Bros. Wii!</a>
           <span class="repeat-note" id="mario-count">Next level is always in the mix.</span>
         </div>
       </div>
@@ -324,7 +324,7 @@
   <script>
     const STORAGE_KEY = "jack-avantika-fun-friday-v1";
     const activities = [
-      { id: "mario", title: "Super Mario Bros. Wii — next level", wheel: "MARIO", note: "Load up the Wii game and carry on to the next level. Mario stays in the wheel for another round.", repeatable: true, section: "mario" }
+      { id: "mario", title: "Super Mario Bros. Wii — next level", wheel: "MARIO", note: "Load up the Wii game and carry on to the next level. Mario stays in the wheel for another round.", href: "https://bedford-captured-tcp-pacific.trycloudflare.com/", repeatable: true, section: "mario" }
     ];
 
     const primaryFilms = [
@@ -414,7 +414,7 @@
       if (option.href) {
         const link = document.createElement("a");
         link.id = "winner-link"; link.href = option.href; link.target = "_blank"; link.rel = "noopener";
-        link.textContent = "Open this short film ↗";
+        link.textContent = option.id === "mario" ? "Open Mario ↗" : "Open this short film ↗";
         document.getElementById("winner").append(link);
       }
     }
