@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171326">
-  <title>Jack &amp; Avantika's Fun Saturday Evening</title>
+  <meta name="theme-color" content="#17131f">
+  <title>Jack &amp; Avantika’s Spooky Friday Evening</title>
   <style>
     :root {
       color-scheme: dark;
-      --ink: #fff8ef;
-      --muted: #c9c1d7;
-      --night: #171326;
-      --panel: #211c35;
-      --line: rgba(255,255,255,.12);
-      --pink: #ff77a8;
-      --yellow: #ffd16a;
-      --mint: #b7f28e;
-      --blue: #82d8ff;
+      --ink: #fbf4e9;
+      --muted: #c1b8cb;
+      --night: #17131f;
+      --plum: #241a2d;
+      --panel: rgba(39, 29, 47, .88);
+      --line: rgba(255, 245, 229, .14);
+      --lilac: #c9a8e8;
+      --moss: #b9d48d;
+      --amber: #f5c579;
+      --rose: #f29bb1;
       --serif: Georgia, "Times New Roman", serif;
       font-family: ui-rounded, "Avenir Next", Avenir, system-ui, sans-serif;
       scroll-behavior: smooth;
@@ -24,511 +25,599 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      min-height: 100vh;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 10% 4%, rgba(118,83,189,.27), transparent 32rem),
-        radial-gradient(ellipse at 88% 18%, rgba(187,71,123,.18), transparent 35rem),
+        radial-gradient(ellipse at 11% 3%, rgba(130, 94, 154, .23), transparent 34rem),
+        radial-gradient(ellipse at 87% 16%, rgba(112, 130, 95, .14), transparent 29rem),
+        radial-gradient(ellipse at 50% 90%, rgba(94, 62, 104, .12), transparent 36rem),
         var(--night);
-      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      z-index: -1;
+      background-image: radial-gradient(#fff5db 1px, transparent 1.5px), radial-gradient(#d7bce8 1px, transparent 1.5px);
+      background-size: 79px 79px, 131px 131px;
+      background-position: 10px 21px, 44px 61px;
+      mask-image: linear-gradient(to bottom, #000, transparent 78%);
     }
     button, a { font: inherit; }
-    button { color: inherit; }
     a { color: inherit; }
-    .page-shell { width: min(1120px, calc(100% - 32px)); margin: auto; }
-    .hero { padding: 48px 0 30px; text-align: center; position: relative; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px;
-      border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
-      background: rgba(255,255,255,.055); color: #ffe4b2; font-size: .76rem;
-      font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    button { color: inherit; }
+    .shell { width: min(1140px, calc(100% - 34px)); margin: 0 auto; }
+    .hero { position: relative; min-height: 425px; padding: 34px 0 27px; }
+    .hero-inner { position: relative; min-height: 360px; display: flex; align-items: center; }
+    .hero-copy { position: relative; z-index: 2; max-width: 720px; padding: 36px 0 24px; }
+    .eyebrow, .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(245, 197, 121, .32); border-radius: 999px;
+      padding: 8px 12px; color: #f4d4a3; background: rgba(245, 197, 121, .07);
+      font-size: .72rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase;
     }
     h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      margin: 18px auto 12px; max-width: 900px;
-      font: 500 clamp(2.55rem, 7vw, 5.3rem)/.98 var(--serif);
-      letter-spacing: -.055em;
+    h1 { max-width: 710px; margin: 20px 0 14px; font: 500 clamp(3rem, 7.7vw, 6rem)/.93 var(--serif); letter-spacing: -.065em; }
+    h1 em { color: var(--rose); font-weight: 400; }
+    .hero-copy > p { max-width: 560px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 21px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .jump-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .jump-row a { text-decoration: none; border: 1px solid var(--line); color: #eee4f1; border-radius: 999px; padding: 9px 13px; background: rgba(255,255,255,.045); font-size: .82rem; transition: .2s; }
+    .jump-row a:hover { background: rgba(255,255,255,.11); border-color: rgba(255,255,255,.28); transform: translateY(-2px); }
+    .hero-art { position: absolute; width: min(42vw, 410px); height: auto; right: 0; bottom: 6px; filter: drop-shadow(0 22px 38px rgba(0,0,0,.35)); }
+    .hero-moon { position: absolute; width: 255px; height: 255px; right: 6.1%; top: 32px; border-radius: 50%; background: radial-gradient(circle at 38% 33%, #fff3cb, #edce91 63%, #b99467); box-shadow: 0 0 70px rgba(245,197,121,.16); opacity: .86; }
+    .hero-moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 24% 43%, rgba(122,89,75,.16) 0 8px, transparent 9px), radial-gradient(circle at 68% 29%, rgba(122,89,75,.13) 0 11px, transparent 12px), radial-gradient(circle at 60% 74%, rgba(122,89,75,.1) 0 15px, transparent 16px); }
+    .primary-button, .secondary-button, .spin-button, .reset-button, .watch-link {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border-radius: 999px; text-decoration: none; cursor: pointer; font-weight: 850;
+      transition: transform .18s, filter .18s, background .18s, opacity .18s;
     }
-    h1 .amp { color: var(--pink); font-style: italic; }
-    .hero p { max-width: 610px; margin: 0 auto; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
-    .hero-sparkles { color: var(--yellow); letter-spacing: .8em; font-size: 1.05rem; margin-top: 22px; }
-    .jump-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 25px auto 0; }
-    .jump-row button {
-      border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px;
-      background: rgba(255,255,255,.05); color: #eee8f6; cursor: pointer;
-      transition: background .2s, transform .2s;
-    }
-    .jump-row button:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
-    .section { margin: 24px 0; scroll-margin-top: 18px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 0 3px 14px; }
-    .section-heading h2 { margin: 0; font: 500 clamp(1.9rem,4vw,2.6rem)/1.05 var(--serif); letter-spacing: -.035em; }
-    .section-heading p { color: var(--muted); margin: 0; max-width: 460px; text-align: right; line-height: 1.5; font-size: .93rem; }
-    .spinner-panel {
-      position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(270px, 390px) 1fr;
-      gap: clamp(24px, 6vw, 66px); align-items: center; padding: clamp(24px,5vw,46px);
-      border: 1px solid rgba(255,255,255,.15); border-radius: 30px;
-      background: linear-gradient(135deg, rgba(255,255,255,.085), rgba(255,255,255,.025)), #201a32;
-      box-shadow: 0 24px 70px rgba(0,0,0,.22);
-    }
-    .spinner-panel::before { content:""; position:absolute; width:320px; height:320px; border-radius:50%; background:rgba(255,209,106,.08); top:-215px; right:-120px; pointer-events:none; }
-    .wheel-wrap { width: min(100%, 365px); margin: auto; position: relative; padding-top: 17px; }
-    .pointer {
-      position: absolute; z-index: 3; left: 50%; top: 0; transform: translateX(-50%);
-      width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent;
-      border-top: 30px solid var(--yellow); filter: drop-shadow(0 3px 3px rgba(0,0,0,.35));
-    }
-    #wheel { width: 100%; height: auto; display: block; overflow: visible; transform: rotate(0deg); transition: transform 4.4s cubic-bezier(.14,.76,.15,1); filter: drop-shadow(0 12px 18px rgba(0,0,0,.35)); }
-    #wheel .slice { stroke: rgba(255,255,255,.75); stroke-width: 1.3; }
-    #wheel .wheel-rim { fill: none; stroke: #fff8ef; stroke-width: 4; }
-    #wheel .hub { fill: #fff4dd; stroke: #a45c82; stroke-width: 5; }
-    #wheel .hub-text { fill: #352445; text-anchor: middle; font-size: 11px; font-weight: 950; letter-spacing: 1.4px; }
+    .primary-button { background: #ee7e92; color: #261822; border: 0; padding: 13px 17px; box-shadow: 0 4px 0 #9e4c6b; }
+    .primary-button:hover, .secondary-button:hover, .spin-button:hover:not(:disabled), .watch-link:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .secondary-button { border: 1px solid rgba(255,255,255,.2); color: var(--ink); background: rgba(255,255,255,.055); padding: 12px 15px; text-decoration: none; }
+    .section { margin: 20px auto 29px; scroll-margin-top: 16px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin: 0 4px 15px; }
+    .section-heading h2 { margin: 9px 0 0; font: 500 clamp(2rem, 4.8vw, 3.2rem)/1 var(--serif); letter-spacing: -.045em; }
+    .section-heading p { max-width: 520px; margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.55; text-align: right; }
+    .panel { border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)), var(--panel); box-shadow: 0 22px 60px rgba(0,0,0,.18); }
+    .mario-panel { overflow: hidden; position: relative; padding: clamp(19px, 4vw, 36px); }
+    .mario-panel::before { content: ""; pointer-events: none; position: absolute; right: -90px; top: -180px; width: 390px; height: 390px; border-radius: 50%; background: rgba(185,212,141,.07); }
+    .mario-panel::after { content: "🍄　✦　★"; position: absolute; pointer-events: none; right: 26px; bottom: 10px; font-size: 1.05rem; letter-spacing: .55rem; color: rgba(245,197,121,.2); }
+    .mario-panel > * { position: relative; z-index: 1; }
+    .mario-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .mario-topline .tag { color: #d4e7b2; border-color: rgba(185,212,141,.34); background: rgba(185,212,141,.075); }
+    .mario-topline .secondary-button { font-size: .84rem; }
+    .mario-warning { display: flex; gap: 11px; align-items: flex-start; padding: 13px 15px; border-radius: 16px; border: 1px solid rgba(242,155,177,.24); background: rgba(242,155,177,.075); color: #f3dce3; font-size: .87rem; line-height: 1.52; margin: 0 0 22px; }
+    .mario-warning strong { color: #ffc6d4; }
+    .spinner-layout { display: grid; grid-template-columns: minmax(270px, 390px) minmax(250px, 1fr); align-items: center; gap: clamp(22px, 5vw, 55px); }
+    .wheel-column { max-width: 390px; width: 100%; margin: 0 auto; }
+    .wheel-wrap { width: 100%; position: relative; padding-top: 17px; }
+    .pointer { position: absolute; z-index: 2; top: 0; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 17px solid transparent; border-right: 17px solid transparent; border-top: 29px solid var(--amber); filter: drop-shadow(0 3px 5px rgba(0,0,0,.5)); }
+    canvas.wheel { display: block; width: 100%; height: auto; border-radius: 50%; filter: drop-shadow(0 12px 20px rgba(0,0,0,.4)); transform: rotate(0deg); transition: transform 4.5s cubic-bezier(.12,.77,.15,1); }
+    .wheel-legend { display: flex; justify-content: center; gap: 13px; flex-wrap: wrap; color: #c8bdce; font-size: .73rem; margin: 8px 0 0; }
+    .wheel-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; }
+    .legend-film { background: #a784cc; } .legend-cannon { background: #d29b64; }
     .spin-copy { position: relative; }
-    .spin-copy .kicker { color: var(--yellow); font-size: .75rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
-    .spin-copy h2 { font: 500 clamp(2rem,4.6vw,3.4rem)/1.01 var(--serif); letter-spacing: -.045em; margin: 11px 0 12px; }
-    .spin-copy > p { color: var(--muted); line-height: 1.65; max-width: 490px; }
-    .spin-button, .pick-button, .action-button, .reset-button, .watch-link {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border: 0; border-radius: 999px; text-decoration: none; cursor: pointer;
-      font-weight: 850; transition: transform .18s, filter .18s, opacity .18s;
+    .spin-copy .kicker { color: var(--moss); font-size: .72rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .spin-copy h3 { font: 500 clamp(1.85rem, 4vw, 2.8rem)/1.03 var(--serif); letter-spacing: -.04em; margin: 10px 0 10px; }
+    .spin-copy > p { max-width: 515px; color: var(--muted); line-height: 1.62; font-size: .94rem; }
+    .spin-button { padding: 14px 20px; border: 0; color: #1e2118; background: var(--moss); box-shadow: 0 5px 0 #65784c; font-size: .98rem; }
+    .spin-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #65784c; }
+    .spin-button:disabled { opacity: .58; cursor: not-allowed; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .stat-chip { color: #d4cadb; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.09); border-radius: 999px; padding: 6px 9px; font-size: .74rem; }
+    .result { min-height: 113px; margin-top: 17px; padding: 16px 17px; border: 1px solid rgba(185,212,141,.25); border-radius: 17px; background: rgba(185,212,141,.065); }
+    .result-label { margin: 0 0 6px; color: var(--moss); font-size: .68rem; font-weight: 950; letter-spacing: .15em; text-transform: uppercase; }
+    .result h4 { margin: 0 0 6px; font: 500 1.42rem/1.14 var(--serif); }
+    .result p { color: #d7d0dc; margin: 0; font-size: .88rem; line-height: 1.5; }
+    .result a { display: inline-flex; margin-top: 9px; color: var(--amber); font-size: .84rem; font-weight: 850; }
+    .history { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .history-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; color: #dcd3e0; font-size: .79rem; }
+    .history-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 24px; }
+    .history-chip { color: #d2c8d8; background: rgba(255,255,255,.06); border-radius: 8px; padding: 5px 8px; font-size: .71rem; }
+    .history-empty { color: #998fa3; font-size: .76rem; }
+    .cue-library { margin-top: 25px; }
+    .cue-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 12px; }
+    .cue-head h3 { margin: 0; font: 500 1.62rem/1 var(--serif); }
+    .cue-head p { margin: 0; color: var(--muted); font-size: .79rem; line-height: 1.45; text-align: right; }
+    .world-label { color: var(--amber); font-size: .76rem; font-weight: 950; letter-spacing: .14em; text-transform: uppercase; margin: 17px 0 8px; }
+    .cue-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .cue-row { display: grid; grid-template-columns: 71px minmax(0,1fr) auto; gap: 9px; align-items: start; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; background: rgba(8,7,12,.19); padding: 11px 12px; }
+    .cue-row.is-used { opacity: .55; }
+    .cue-level { color: #d6c0ea; font-size: .75rem; font-weight: 950; white-space: nowrap; }
+    .cue-text { color: #d1c8d7; font-size: .78rem; line-height: 1.45; }
+    .cue-mark { color: #a3be79; font-size: .65rem; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+    .film-panel { padding: clamp(19px, 4vw, 36px); background: linear-gradient(145deg, rgba(198,165,229,.06), rgba(255,255,255,.018)), rgba(33,26,43,.94); }
+    .film-panel .tag { color: #e1c5ef; border-color: rgba(201,168,232,.34); background: rgba(201,168,232,.075); }
+    .film-panel .spin-button { background: #c8a3e0; color: #291d33; box-shadow: 0 5px 0 #80678e; }
+    .film-panel .spin-copy .kicker { color: #d6b9ed; }
+    .film-panel .result { border-color: rgba(201,168,232,.25); background: rgba(201,168,232,.06); }
+    .film-panel .result-label { color: #dfc5f0; }
+    .film-panel .wheel-column { max-width: 360px; }
+    .film-panel .wheel-legend { margin-bottom: 2px; }
+    .film-ledger { margin-top: 25px; }
+    .film-ledger h3 { margin: 0 0 7px; font: 500 1.65rem/1 var(--serif); }
+    .film-ledger > p { color: var(--muted); font-size: .84rem; line-height: 1.5; margin-bottom: 12px; }
+    .film-list { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .film-row { display: grid; grid-template-columns: 35px minmax(0,1fr) auto; align-items: center; gap: 11px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; background: rgba(8,7,12,.19); transition: background .18s, border-color .18s; }
+    .film-row:hover { background: rgba(255,255,255,.045); border-color: rgba(255,255,255,.18); }
+    .film-row.is-used { opacity: .52; }
+    .film-num { color: #c8a3e0; font-size: .72rem; font-weight: 950; }
+    .film-info { min-width: 0; }
+    .film-title { color: #f7f0f7; font-family: var(--serif); font-size: 1.08rem; line-height: 1.15; margin: 0 0 3px; }
+    .film-meta { color: #bcb1c6; font-size: .72rem; line-height: 1.4; }
+    .film-meta .mood { color: #d8bce8; }
+    .watch-link { flex: none; padding: 8px 11px; border: 1px solid rgba(201,168,232,.26); color: #e5cef1; background: rgba(201,168,232,.07); font-size: .75rem; white-space: nowrap; }
+    .watch-link.visited { color: #aaa0b2; border-color: rgba(255,255,255,.1); }
+    .reset-area { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 20px 3px; color: #aaa0b3; font-size: .78rem; }
+    .reset-button { padding: 8px 11px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.045); color: #d1c8d8; font-size: .72rem; }
+    .reset-button:disabled { opacity: .45; cursor: wait; }
+    .source-links { color: #93899b; font-size: .72rem; line-height: 1.8; }
+    .source-links a { color: #c5b7d0; text-decoration-color: rgba(197,183,208,.4); text-underline-offset: 3px; }
+    footer { padding: 18px 0 42px; text-align: center; color: #93899b; font-size: .75rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 3px solid #f5c579; outline-offset: 3px; }
+    @media (max-width: 820px) {
+      .hero-art { right: -30px; width: min(40vw, 330px); opacity: .83; }
+      .hero-moon { width: 210px; height: 210px; right: 2%; }
+      .hero-copy { max-width: 630px; }
+      .spinner-layout { grid-template-columns: minmax(240px, 330px) minmax(235px, 1fr); gap: 24px; }
+      .cue-list { grid-template-columns: 1fr; }
     }
-    .spin-button { padding: 15px 22px; background: var(--yellow); color: #342540; box-shadow: 0 6px 0 #ad7949; font-size: 1rem; }
-    .spin-button:hover:not(:disabled), .action-button:hover, .pick-button:hover:not(:disabled), .watch-link:hover { transform: translateY(-2px); filter: brightness(1.07); }
-    .spin-button:active:not(:disabled), .action-button:active, .pick-button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
-    .spin-button:disabled { opacity: .6; cursor: wait; }
-    .spin-stats { margin: 18px 0 0; display: flex; align-items: center; gap: 9px; color: #ded6e8; font-size: .86rem; }
-    .dot { width: 8px; height: 8px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 12px rgba(183,242,142,.8); }
-    .winner {
-      margin-top: 23px; padding: 17px 18px; border: 1px solid rgba(255,209,106,.3); border-radius: 18px;
-      background: rgba(255,209,106,.08); min-height: 92px;
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 22px, 1140px); }
+      .hero { min-height: 515px; padding-top: 17px; }
+      .hero-inner { min-height: 480px; align-items: flex-start; }
+      .hero-copy { padding-top: 28px; }
+      .hero-copy > p { max-width: 440px; }
+      .hero-art { width: 235px; max-width: 54vw; right: -3px; bottom: -4px; opacity: .9; }
+      .hero-moon { width: 165px; height: 165px; top: auto; bottom: 72px; right: 16px; opacity: .7; }
+      .section-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .section-heading p { text-align: left; }
+      .spinner-layout { grid-template-columns: 1fr; }
+      .wheel-column { max-width: 315px; }
+      .spin-copy { text-align: center; }
+      .spin-copy > p { margin-left: auto; margin-right: auto; }
+      .stats { justify-content: center; }
+      .history-head { justify-content: center; flex-wrap: wrap; }
+      .history-list { justify-content: center; }
+      .cue-head { align-items: flex-start; flex-direction: column; }
+      .cue-head p { text-align: left; }
+      .film-row { grid-template-columns: 25px minmax(0,1fr); }
+      .film-row .watch-link { grid-column: 2; justify-self: start; }
+      .reset-area { align-items: flex-start; flex-direction: column; }
     }
-    .winner-label { color: var(--yellow); font-size: .7rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 6px; }
-    .winner-title { font: 500 1.35rem/1.2 var(--serif); margin-bottom: 4px; }
-    .winner-note { color: var(--muted); margin: 0; font-size: .87rem; line-height: 1.5; }
-    .winner a { display: inline-block; color: var(--yellow); font-weight: 800; margin-top: 9px; }
-    .under-wheel { color: #aaa2ba; text-align: center; font-size: .78rem; margin: 8px 0 0; }
-    .odds-legend { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:9px; color:#d8d0e1; font-size:.75rem; }
-    .odds-legend span { display:inline-flex; align-items:center; gap:5px; }
-    .odds-dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
-    .odds-mario { background:#ef5f7e; } .odds-film { background:#8b6ed5; } .odds-snack { background:#ed9f4c; }
-    .history-panel { margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--line); }
-    .history-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; gap: 12px; }
-    .history-head strong { font-size: .82rem; }
-    .reset-button { padding: 6px 10px; background: transparent; border: 1px solid var(--line); color: #d3ccdf; font-size: .72rem; }
-    .history-list { display: flex; flex-wrap: wrap; gap: 7px; min-height: 28px; }
-    .history-chip { padding: 6px 9px; background: rgba(255,255,255,.07); color: #d5cde0; border-radius: 10px; font-size: .73rem; }
-    .history-empty { color: #9e96ae; font-size: .78rem; }
-
-    .mario-card {
-      position: relative; overflow: hidden; min-height: 270px; padding: 30px;
-      border-radius: 27px; border: 1px solid rgba(255,255,255,.55);
-      background: linear-gradient(180deg, #93ddff 0%, #b8edff 66%, #f5efcd 66%, #fcf5d5 100%);
-      color: #17294b; box-shadow: 0 18px 40px rgba(45,127,174,.16);
-    }
-    .mario-card::before { content:""; position:absolute; left:0; right:0; bottom:0; height:38px; background:repeating-linear-gradient(90deg,#68ba53 0 34px,#7aca5d 34px 68px); border-top:5px solid #3c9b4a; }
-    .mario-card::after { content:""; position:absolute; width:88px; height:75px; right:7%; bottom:23px; border-radius:48px 48px 0 0; background:linear-gradient(90deg,#2b9c58,#59c56e); border:5px solid #247f4e; box-shadow:inset 16px 0 0 rgba(255,255,255,.1); }
-    .mario-content { position: relative; z-index:1; max-width:620px; }
-    .mario-card h2 { font: 500 clamp(2rem,4vw,3rem)/1 var(--serif); letter-spacing:-.04em; margin: 13px 0 9px; }
-    .mario-card p { max-width: 530px; color: #274063; line-height:1.6; margin-bottom:17px; }
-    .mario-stickers { position:absolute; z-index:0; inset: 0; pointer-events:none; }
-    .sticker { position:absolute; display:grid; place-items:center; border-radius:50%; box-shadow:0 5px 12px rgba(0,0,0,.15); animation: bob 3s ease-in-out infinite; }
-    .sticker.toad { right:29%; top:15%; width:56px;height:56px;background:#fff;color:#d33655;font-size:1.9rem; }
-    .sticker.luigi { right:10%; top:11%; width:62px;height:62px;background:#f6ffda;color:#168442;font-size:2rem; animation-delay:.4s; }
-    .sticker.yoshi { right:20%; bottom:44px; width:54px;height:54px;background:#fff;color:#33a35a;font-size:1.9rem; animation-delay:.9s; }
-    .sticker.star { right:44%; top:7%; font-size:2.1rem; background:transparent; box-shadow:none; }
-    @keyframes bob { 50% { translate:0 -7px; } }
-    .game-tag, .section-tag { display:inline-flex; align-items:center; gap:7px; font-size:.7rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
-    .game-tag { color:#234970; background:rgba(255,255,255,.7); padding:7px 10px; border-radius:999px; }
-    .action-button { padding:12px 16px; background:#ee3653; color:white; box-shadow:0 4px 0 #ab193b; }
-    .repeat-note { margin-left:10px; display:inline-block; color:#35526c; font-size:.8rem; font-weight:700; }
-    .activity-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:13px; }
-    .activity-card, .film-card {
-      border:1px solid var(--line); border-radius:20px; background:rgba(255,255,255,.045);
-      padding:18px; min-width:0; transition:transform .2s, border-color .2s, background .2s;
-    }
-    .activity-card:hover, .film-card:hover { transform:translateY(-3px); background:rgba(255,255,255,.075); border-color:rgba(255,255,255,.25); }
-    .activity-card h3, .film-card h3 { font:500 1.27rem/1.15 var(--serif); margin:9px 0 7px; }
-    .activity-card p, .film-card p { color:var(--muted); font-size:.87rem; line-height:1.5; margin:0 0 13px; }
-    .horror-section { padding:clamp(22px,4vw,36px); border-radius:29px; border:1px solid rgba(215,164,255,.2); background:radial-gradient(ellipse at 90% 0%,rgba(120,74,154,.25),transparent 24rem), linear-gradient(140deg,#241b36,#171525 68%); }
-    .horror-section .section-heading p { color:#beb0ce; }
-    .horror-card { background:linear-gradient(145deg,rgba(140,92,174,.16),rgba(255,255,255,.025)); border-color:rgba(199,148,225,.16); }
-    .horror-card .activity-emoji { font-size:1.8rem; }
-    .creepy-bits { display:flex; gap:7px; flex-wrap:wrap; margin:0 0 13px; }
-    .creepy-bits span { background:rgba(223,185,245,.1); border:1px solid rgba(223,185,245,.13); color:#d8c1e7; padding:4px 8px; border-radius:999px; font-size:.67rem; }
-    .film-section { padding:clamp(22px,4vw,36px); border-radius:29px; border:1px solid rgba(255,209,106,.17); background:linear-gradient(160deg,#34253a,#221c31 62%,#201b2d); }
-    .film-section .section-heading p { color:#d0c0ce; }
-    .film-shelf { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .film-card { padding:17px; background:rgba(13,11,24,.3); }
-    .film-top { display:flex; justify-content:space-between; align-items:start; gap:10px; }
-    .film-number { flex:none; color:var(--yellow); font-size:.7rem; font-weight:900; letter-spacing:.1em; }
-    .film-vibe { display:inline-block; margin:0 0 10px; color:#eccaa7; font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; font-weight:850; }
-    .film-card h3 { margin-top:0; }
-    .film-card .film-meta { color:#a99fb2; font-size:.75rem; margin:0 0 8px; }
-    .film-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
-    .watch-link { padding:8px 11px; border:1px solid rgba(255,209,106,.32); color:#ffe29b; background:rgba(255,209,106,.07); font-size:.76rem; }
-    .pick-button { padding:8px 11px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.07); color:#f3eaf7; font-size:.74rem; }
-    .pick-button.picked, .pick-button:disabled { color:#bcb2c5; background:rgba(255,255,255,.035); opacity:.66; cursor:default; }
-    .status-text { display:block; color:#aaa0b5; font-size:.7rem; margin-top:8px; min-height:1em; }
-    details.deep-cuts { margin-top:17px; border-top:1px solid rgba(255,255,255,.12); padding-top:16px; }
-    details.deep-cuts summary { cursor:pointer; color:#ffe2a0; font-weight:850; list-style:none; }
-    details.deep-cuts summary::-webkit-details-marker { display:none; }
-    details.deep-cuts summary::after { content:"＋"; float:right; font-size:1.1rem; }
-    details.deep-cuts[open] summary::after { content:"−"; }
-    .deep-note { color:#bfb5c9; font-size:.82rem; line-height:1.5; margin:10px 0 13px; }
-    .snack-card { display:flex; align-items:center; gap:18px; padding:22px; border-radius:23px; background:linear-gradient(120deg,#503049,#432941 55%,#352640); border:1px solid rgba(255,170,189,.22); }
-    .snack-emoji { font-size:2.5rem; filter:drop-shadow(0 5px 5px rgba(0,0,0,.22)); }
-    .snack-card h3 { font:500 1.65rem/1.1 var(--serif); margin:0 0 5px; }
-    .snack-card p { margin:0; color:#d5c2d2; font-size:.88rem; }
-    .snack-card .pick-button { margin-left:auto; flex:none; background:#ff8ba8; color:#48243b; border:0; }
-    footer { text-align:center; padding:32px 0 50px; color:#938ba3; font-size:.78rem; }
-    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-    :focus-visible { outline:3px solid #ffe08d; outline-offset:3px; }
-    @media (max-width:760px) {
-      .spinner-panel { grid-template-columns:1fr; gap:22px; }
-      .wheel-wrap { max-width:310px; }
-      .spin-copy { text-align:center; }
-      .spin-copy > p { margin-left:auto; margin-right:auto; }
-      .spin-stats { justify-content:center; }
-      .winner { text-align:left; }
-      .history-head { justify-content:center; }
-      .history-list { justify-content:center; }
-      .activity-grid { grid-template-columns:1fr; }
-      .section-heading { align-items:start; flex-direction:column; gap:7px; }
-      .section-heading p { text-align:left; }
-    }
-    @media (max-width:560px) {
-      .page-shell { width:min(100% - 22px, 1120px); }
-      .hero { padding-top:33px; }
-      .film-shelf { grid-template-columns:1fr; }
-      .mario-card { padding:22px; }
-      .mario-card::after { opacity:.48; right:-4px; }
-      .sticker.toad { right:27%; top:12%; }
-      .sticker.luigi { right:4%; top:8%; }
-      .sticker.yoshi { right:7%; bottom:35px; }
-      .sticker.star { right:44%; top:3%; }
-      .repeat-note { display:block; margin:12px 0 0; }
-      .snack-card { align-items:flex-start; flex-wrap:wrap; }
-      .snack-card .pick-button { margin-left:0; }
+    @media (max-width: 390px) {
+      .hero { min-height: 540px; }
+      .hero-inner { min-height: 510px; }
+      .hero-art { width: 205px; }
+      h1 { font-size: clamp(2.8rem, 15vw, 4rem); }
+      .cue-row { grid-template-columns: 60px minmax(0,1fr); }
+      .cue-mark { grid-column: 2; }
+      .mario-topline { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <main class="page-shell">
-    <header class="hero">
-      <div class="eyebrow">✦ Saturday evening, officially ✦</div>
-      <h1>Jack <span class="amp">&amp;</span> Avantika's<br>Fun Saturday Evening</h1>
-      <p>A tiny night-in festival, full of questionable choices and excellent company. Spin the wheel and let Saturday evening decide.</p>
-      <div class="hero-sparkles" aria-hidden="true">✦　✧　✦　✧　✦</div>
-      <nav class="jump-row" aria-label="Jump to a section">
-        <button type="button" data-scroll="spinner">🎡 Spin the night</button>
-        <button type="button" data-scroll="mario">🍄 Mario zone</button>
-        <button type="button" data-scroll="horror">🕯️ Creepy corner</button>
-        <button type="button" data-scroll="films">🎞️ Short films</button>
-        <button type="button" data-scroll="snacky">🍿 Snacky</button>
-      </nav>
-    </header>
+  <header class="hero shell">
+    <div class="hero-inner">
+      <div class="hero-moon" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="eyebrow">✦ Friday evening · lights low · vibes spooky ✦</div>
+        <h1>Jack <em>&amp;</em> Avantika’s<br>Friday night</h1>
+        <p>A cozy little haunt for two. Pick a Mario course, spin for a short film or a secret-cannon quest, and let the seal keep watch.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="https://bedford-captured-tcp-pacific.trycloudflare.com/" target="_blank" rel="noopener">🎮 Play Super Mario Bros. Wii</a>
+          <a class="secondary-button" href="#mario">Go to the level spinner ↓</a>
+        </div>
+        <nav class="jump-row" aria-label="Jump to a section">
+          <a href="#mario">🍄 Mario sip game</a>
+          <a href="#films">🎞️ Films &amp; cannon wheel</a>
+          <a href="#shorts">🕯️ All 20 short films</a>
+        </nav>
+      </div>
+      <svg class="hero-art" viewBox="0 0 360 330" role="img" aria-labelledby="seal-title seal-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="seal-title">A cute spooky-night seal</title>
+        <desc id="seal-desc">A round little seal in a plum cape, sitting under a crescent moon with stars.</desc>
+        <g fill="none" stroke="#f5c579" stroke-width="3" stroke-linecap="round" opacity=".9">
+          <path d="M60 81l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M296 80l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path d="M87 149l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
+        </g>
+        <path d="M264 47c-37-16-78 11-78 52 0 32 24 57 56 58-16 10-35 14-54 9-41-9-67-51-58-92 9-42 51-68 92-59 18 4 33 15 42 32z" fill="#f5d79c" opacity=".94"/>
+        <path d="M80 252c-8-54 27-107 82-119 47-10 89 16 103 58 13 39-7 82-40 102-38 23-99 20-145-9z" fill="#33273b" stroke="#b995c7" stroke-width="4"/>
+        <path d="M113 265c-15 15-42 21-55 10-8-7 3-21 16-29l29-16" fill="#33273b" stroke="#b995c7" stroke-width="4" stroke-linecap="round"/>
+        <path d="M226 270c14 15 39 22 52 12 10-8-2-21-16-29l-27-15" fill="#33273b" stroke="#b995c7" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="171" cy="213" rx="75" ry="72" fill="#d8d4d8" stroke="#f1e6d8" stroke-width="4"/>
+        <ellipse cx="171" cy="240" rx="47" ry="32" fill="#f5eee5"/>
+        <path d="M134 211c0-8 5-13 11-13s11 5 11 13-5 11-11 11-11-4-11-11zM183 211c0-8 5-13 11-13s11 5 11 13-5 11-11 11-11-4-11-11z" fill="#302535"/>
+        <circle cx="149" cy="208" r="3" fill="#fff"/><circle cx="198" cy="208" r="3" fill="#fff"/>
+        <ellipse cx="171" cy="231" rx="10" ry="7" fill="#765563"/>
+        <path d="M171 238c-6 9-16 10-22 4m22-4c6 9 16 10 22 4" fill="none" stroke="#765563" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="125" cy="230" rx="10" ry="5" fill="#e89aae" opacity=".7"/><ellipse cx="217" cy="230" rx="10" ry="5" fill="#e89aae" opacity=".7"/>
+        <g stroke="#988a95" stroke-width="2" stroke-linecap="round"><path d="M132 232l-28-4m28 9-27 5m104-10 28-4m-28 9 27 5"/></g>
+        <path d="M147 149l22-30 20 31" fill="#786088" stroke="#d1b4d9" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M170 118c0-12 10-21 22-21s21 9 21 21-9 20-21 20-22-8-22-20z" fill="#c9a8e8" stroke="#ead8f2" stroke-width="3"/>
+        <path d="M186 116l7-8 7 8-7 8z" fill="#f5c579"/>
+        <path d="M136 266c19 17 54 23 79 5" fill="none" stroke="#b995c7" stroke-width="5" stroke-linecap="round"/>
+        <path d="M82 290c49 22 116 26 171 3" fill="none" stroke="#857392" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </div>
+  </header>
 
-    <section class="section" id="spinner" aria-labelledby="spinner-title">
+  <main class="shell">
+    <section class="section" id="mario" aria-labelledby="mario-heading">
       <div class="section-heading">
-        <h2 id="spinner-title">The Saturday-evening spinner</h2>
-        <p>Mario has 40% of the wheel, films have 40%, and “Eat a snacky” has 20%.</p>
+        <div><span class="tag">🍄 World 7 + World 8</span><h2 id="mario-heading">The level-by-level sip quest</h2></div>
+        <p>One custom cue for each course. Spin once to choose the next level and its little challenge.</p>
       </div>
-      <div class="spinner-panel">
-        <div>
-          <div class="wheel-wrap" aria-label="Activity spinner">
-            <div class="pointer" aria-hidden="true"></div>
-            <svg id="wheel" viewBox="0 0 300 300" role="img" aria-labelledby="wheel-title wheel-desc">
-              <title id="wheel-title">Saturday evening activity spinner</title>
-              <desc id="wheel-desc">Four tenths of the wheel is Mario, four tenths is unpicked short films, and two tenths is snacky.</desc>
-              <g id="wheel-slices"></g>
-              <circle class="wheel-rim" cx="150" cy="150" r="143"></circle>
-              <circle class="hub" cx="150" cy="150" r="39"></circle>
-              <text class="hub-text" x="150" y="147">SATURDAY</text>
-              <text class="hub-text" x="150" y="163">EVENING</text>
-            </svg>
-          </div>
-          <p class="under-wheel">Wheel odds</p>
-          <div class="odds-legend" aria-label="Spinner odds"><span><i class="odds-dot odds-mario"></i>Mario 40%</span><span><i class="odds-dot odds-film"></i>Film 40%</span><span><i class="odds-dot odds-snack"></i>Snacky 20%</span></div>
+      <div class="panel mario-panel">
+        <div class="mario-topline">
+          <span class="tag">⭐ 19 courses · no repeats until reset</span>
+          <a class="secondary-button" href="https://bedford-captured-tcp-pacific.trycloudflare.com/" target="_blank" rel="noopener">Open the game ↗</a>
         </div>
-        <div class="spin-copy">
-          <div class="kicker">Make the call, wheel</div>
-          <h2>What are we doing next?</h2>
-          <p>Films are picked from the 30-title list without repeats. Mario and snacky stay available on every spin.</p>
-          <button class="spin-button" id="spin-button" type="button">🎡 Spin the night!</button>
-          <div class="spin-stats" aria-live="polite"><span class="dot"></span><span id="remaining-count">Loading the options…</span></div>
-          <div class="winner" id="winner" aria-live="polite">
-            <div class="winner-label">The next move</div>
-            <div class="winner-title" id="winner-title">The wheel is warming up…</div>
-            <p class="winner-note" id="winner-note">Your Saturday-evening fate will show up here.</p>
+        <div class="mario-warning"><span aria-hidden="true">🌙</span><span><strong>Keep it gentle.</strong> Alcohol is optional. Each course allows one small sip at most, only the first time its cue happens. Take a water break after every three courses, and skip any cue you don’t want.</span></div>
+        <div class="spinner-layout">
+          <div class="wheel-column">
+            <div class="wheel-wrap" aria-label="Mario course spinner">
+              <div class="pointer" aria-hidden="true"></div>
+              <canvas id="mario-wheel" class="wheel" width="440" height="440" role="img" aria-label="Spinner containing all nineteen World 7 and World 8 courses"></canvas>
+            </div>
           </div>
-          <div class="history-panel">
-            <div class="history-head"><strong>Already picked</strong><button class="reset-button" id="reset-button" type="button">Reset the night</button></div>
-            <div class="history-list" id="history-list"><span class="history-empty">Nothing yet. The possibilities are endless.</span></div>
+          <div class="spin-copy">
+            <div class="kicker">Your next Mario course</div>
+            <h3>Where to, heroes?</h3>
+            <p>All nine World 7 courses and all ten World 8 courses are on the wheel. The cue is based on that level’s own obstacle or gimmick.</p>
+            <button class="spin-button" id="spin-mario" type="button">🍄 Spin for a course</button>
+            <div class="stats" id="mario-stats" aria-live="polite"></div>
+            <div class="result" id="mario-result" aria-live="polite">
+              <p class="result-label">The course card</p><h4>Ready when you are</h4><p>Spin for a level and its one-of-a-kind cue.</p>
+            </div>
+            <div class="history">
+              <div class="history-head"><strong>Already drawn</strong><span id="mario-history-count">0 of 19</span></div>
+              <div class="history-list" id="mario-history"><span class="history-empty">Nothing picked yet</span></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="mario" aria-labelledby="mario-title">
-      <div class="mario-card">
-        <div class="mario-stickers" aria-hidden="true">
-          <span class="sticker toad">🍄</span><span class="sticker luigi">🧢</span><span class="sticker yoshi">🦖</span><span class="sticker star">⭐</span>
-        </div>
-        <div class="mario-content">
-          <span class="game-tag">🍄 The Mushroom Kingdom checkpoint</span>
-          <h2 id="mario-title">Mario time!</h2>
-          <p>Team up, bonk a few blocks, and carry on to the next level. Mario gets a permanent seat on the spinner, so another round can always come up.</p>
-          <a class="action-button" id="play-mario" href="https://bedford-captured-tcp-pacific.trycloudflare.com/" target="_blank" rel="noopener">🎮 Play Super Mario Bros. Wii!</a>
-          <span class="repeat-note" id="mario-count">Next level is always in the mix.</span>
+        <div class="cue-library">
+          <div class="cue-head"><h3>Every course gets its own cue</h3><p>Each line is tied to a course feature. Only the first trigger counts.</p></div>
+          <div id="cue-library"></div>
         </div>
       </div>
     </section>
 
-    <section class="section horror-section" id="horror" aria-labelledby="horror-title">
+    <section class="section" id="films" aria-labelledby="film-heading">
       <div class="section-heading">
-        <h2 id="horror-title">The creepy corner</h2>
-        <p>More eerie hallway, strange little noise, and “did that move?” energy. Less straight-up scream-at-the-screen.</p>
+        <div><span class="tag">🕯️ A little eerie, a little cozy</span><h2 id="film-heading">The film-or-cannon spinner</h2></div>
+        <p>With both pools available, the odds are 80% for a short film and 20% for a cannon hunt. Picks are retired as they come up.</p>
       </div>
-      <div class="activity-card horror-card">
-        <div class="activity-emoji" aria-hidden="true">🌙</div>
-        <h3>Set the creepy mood</h3>
-        <p>Dim the lights, get cozy, and pick one of the eerie short films below. The spinner can choose any film on either shelf.</p>
-        <div class="creepy-bits"><span>liminal</span><span>uncanny</span><span>slow-burn</span></div>
+      <div class="panel film-panel">
+        <div class="spinner-layout">
+          <div class="wheel-column">
+            <div class="wheel-wrap" aria-label="Film and cannon spinner">
+              <div class="pointer" aria-hidden="true"></div>
+              <canvas id="film-wheel" class="wheel" width="440" height="440" role="img" aria-label="Spinner weighted eight to two for film or cannon hunt"></canvas>
+            </div>
+            <div class="wheel-legend" aria-hidden="true"><span><i class="legend-dot legend-film"></i> Short film</span><span><i class="legend-dot legend-cannon"></i> Cannon hunt</span></div>
+          </div>
+          <div class="spin-copy">
+            <div class="kicker">A short story or a secret path</div>
+            <h3>What’s next in the dark?</h3>
+            <p>A cannon result names only the world and course. Find its secret exit yourselves. No location hints or spoilers.</p>
+            <button class="spin-button" id="spin-film" type="button">🎞️ Spin the film wheel</button>
+            <div class="stats" id="film-stats" aria-live="polite"></div>
+            <div class="result" id="film-result" aria-live="polite">
+              <p class="result-label">The next pick</p><h4>The reel is waiting</h4><p>Spin to draw one film or one cannon course.</p>
+            </div>
+            <div class="history">
+              <div class="history-head"><strong>Already picked</strong><span id="film-history-count">0 films · 0 cannons</span></div>
+              <div class="history-list" id="film-history"><span class="history-empty">Nothing picked yet</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="film-ledger" id="shorts">
+          <h3>Twenty little films, all in one list</h3>
+          <p>Hand-picked narrative shorts, stop-motion stories, eerie fables, and a few tense ones. The list leans uncanny and atmospheric. A couple have startling moments. Each title opens its direct video page.</p>
+          <div class="film-list" id="film-list"></div>
+        </div>
       </div>
     </section>
 
-    <section class="section film-section" id="films" aria-labelledby="films-title">
-      <div class="section-heading">
-        <h2 id="films-title">Short films after dark</h2>
-        <p>Ten first-round picks, then twenty extra oddities. The first link is your pick; every film here is also in the spinner.</p>
-      </div>
-      <div class="film-shelf" id="primary-films"></div>
-      <details class="deep-cuts">
-        <summary>Open the extra-creepy shelf · 20 more picks</summary>
-        <p class="deep-note">These lean uncanny, liminal, folklore-ish, or slow-burn. A few get more intense, so pick the vibe that feels right.</p>
-        <div class="film-shelf" id="secondary-films"></div>
-      </details>
-    </section>
-
-    <section class="section" id="snacky" aria-labelledby="snacky-title">
-      <div class="snack-card">
-        <div class="snack-emoji" aria-hidden="true">🍿</div>
-        <div><h3 id="snacky-title">Eat a snacky</h3><p>Any snack. One (1) snacky. A very serious Saturday-evening activity. It can come up again.</p><span class="status-text" id="snacky-count">Snacky stays in the 20% slice.</span></div>
-        <button class="pick-button" data-pick-id="snacky" type="button">Pick this snacky</button>
-      </div>
-    </section>
-
-    <footer>Made for Jack &amp; Avantika · Local picks stay saved in this browser ✨</footer>
+    <div class="reset-area">
+      <span>Picked history is saved in this browser, so it stays put if you reload.</span>
+      <button class="reset-button" id="reset-all" type="button">Reset all picks</button>
+    </div>
+    <div class="source-links">
+      Mario fact-checking<br>
+      <a href="https://www.mariowiki.com/World_7_(New_Super_Mario_Bros._Wii)" target="_blank" rel="noopener">World 7 course list</a> ·
+      <a href="https://www.mariowiki.com/World_8_(New_Super_Mario_Bros._Wii)" target="_blank" rel="noopener">World 8 course list</a> ·
+      <a href="https://mario.mtwildwood.net/nsmb-wii/courses/" target="_blank" rel="noopener">Course gimmicks from the Prima guide</a> ·
+      <a href="https://www.mariowiki.com/Warp_Cannon" target="_blank" rel="noopener">Warp Cannon course list</a>
+    </div>
   </main>
+  <footer class="shell">Made for Jack &amp; Avantika, with one seal on night watch 🦭</footer>
+
   <script>
-    const STORAGE_KEY = "jack-avantika-fun-friday-v1";
-    const activities = [
-      { id: "mario", title: "Super Mario Bros. Wii — next level", wheel: "MARIO", note: "Load up the Wii game and carry on to the next level. Mario stays in the wheel for another round.", href: "https://bedford-captured-tcp-pacific.trycloudflare.com/", repeatable: true, section: "mario" }
+    const STORE_KEY = "jack-avantika-spooky-friday-2026-v1";
+    const MARIO_URL = "https://bedford-captured-tcp-pacific.trycloudflare.com/";
+
+    const courses = [
+      { id:"w7-1", world:7, label:"World 7-1", short:"7·1", motif:"Swaying footholds", cue:"Take one tiny sip the first time someone has to wait for a swaying foothold to swing back before jumping." },
+      { id:"w7-2", world:7, label:"World 7-2", short:"7·2", motif:"Water Balls in the sky", cue:"Take one tiny sip the first time a player swims through a floating Water Ball." },
+      { id:"w7-3", world:7, label:"World 7-3", short:"7·3", motif:"Mushroom platforms and Fuzzies", cue:"Take one tiny sip when a Fuzzy rides past while someone is crossing a mushroom foothold." },
+      { id:"w7-tower", world:7, label:"World 7-Tower", short:"7·T", motif:"Rising Tilt Lift", cue:"Take one tiny sip when the remote-controlled lift reaches a new section with a player still aboard." },
+      { id:"w7-ghost", world:7, label:"World 7-Ghost House", short:"7·GH", motif:"Broozers and barrels", cue:"Take one tiny sip the first time a Broozer punches through a barrel." },
+      { id:"w7-4", world:7, label:"World 7-4", short:"7·4", motif:"Tilt lifts and colorful pipes", cue:"Take one tiny sip the first time a switch-operated lift changes direction while someone is riding it." },
+      { id:"w7-5", world:7, label:"World 7-5", short:"7·5", motif:"Foo fog", cue:"Take one tiny sip the first time a Foo’s fog rolls across the screen." },
+      { id:"w7-6", world:7, label:"World 7-6", short:"7·6", motif:"Para-Beetles", cue:"Take one tiny sip the first time someone uses a Para-Beetle as a stepping stone." },
+      { id:"w7-castle", world:7, label:"World 7-Castle", short:"7·C", motif:"Skewers from above and below", cue:"Take one tiny sip the first time a giant Skewer slams down or shoots up." },
+      { id:"w8-1", world:8, label:"World 8-1", short:"8·1", motif:"Poison fog and lava rocks", cue:"Take one tiny sip when the first lava rock drops close by as the poison fog closes in." },
+      { id:"w8-2", world:8, label:"World 8-2", short:"8·2", motif:"Spinning platforms and spiked balls", cue:"Take one tiny sip when a spiked ball rolls by and you make it safely across a spinning platform." },
+      { id:"w8-3", world:8, label:"World 8-3", short:"8·3", motif:"Bobbing footholds and lava waves", cue:"Take one tiny sip when a lava wave passes beneath you during a jump." },
+      { id:"w8-tower", world:8, label:"World 8-Tower", short:"8·T", motif:"Moving platforms and Fire Bars", cue:"Take one tiny sip the first time a Fire Bar sweeps past the platform you’re on." },
+      { id:"w8-4", world:8, label:"World 8-4", short:"8·4", motif:"Dark underwater cave", cue:"Take one tiny sip when you use an enemy’s glow to find the way forward." },
+      { id:"w8-5", world:8, label:"World 8-5", short:"8·5", motif:"Auto-scroll line lifts", cue:"Take one tiny sip the first time the Wii Remote turns a line lift while someone is riding it." },
+      { id:"w8-6", world:8, label:"World 8-6", short:"8·6", motif:"Volcano and rising lava", cue:"Take one tiny sip the first time the rising lava reaches the level of your platform." },
+      { id:"w8-7", world:8, label:"World 8-7", short:"8·7", motif:"Bone coaster and fire pillars", cue:"Take one tiny sip the first time you dodge a fire pillar while riding the bone coaster." },
+      { id:"w8-airship", world:8, label:"World 8-Airship", short:"8·A", motif:"Screws move the platforms", cue:"Take one tiny sip the first time a screw shifts a platform while someone is standing on it." },
+      { id:"w8-castle", world:8, label:"World 8-Bowser’s Castle", short:"8·BC", motif:"Bone lifts over lava and Bowser", cue:"Take one tiny sip when the first bone lift carries you over the lava." }
     ];
 
-    const primaryFilms = [
-      { id:"film-portrait", title:"Portrait of God", creator:"Dylan Clark", vibe:"Quiet cosmic dread", desc:"A black painting, a classroom presentation, and an idea that gets under your skin.", href:"https://www.youtube.com/watch?v=BI9fKfX5V68", time:"7 min" },
-      { id:"film-backrooms", title:"The Backrooms (Found Footage)", creator:"Kane Pixels", vibe:"Liminal / found footage", desc:"An empty yellow maze that seems to go on forever. The fluorescent hum does a lot of the work.", href:"https://www.youtube.com/watch?v=H4dGpz6cnHo", time:"9 min" },
-      { id:"film-my-house", title:"My House Walk-Through", creator:"PiroPito", vibe:"Uncanny / liminal", desc:"An ordinary home tour slowly turns into a deeply strange place to wander.", href:"https://www.youtube.com/watch?v=qWXnt2Z2D1E", time:"12 min" },
-      { id:"film-heck", title:"Heck", creator:"Kyle Edward Ball", vibe:"Dreamlike slow burn", desc:"A little kid wakes in the night. Quiet, disorienting, and built from childhood-nightmare logic.", href:"https://www.youtube.com/watch?v=HVQzEzW4faA", time:"30 min" },
-      { id:"film-ballerina", title:"The Ballerina", creator:"Aaron Fradkin", vibe:"Mirror / uncanny", desc:"A dancer rehearses alone, but her reflection has started doing its own thing.", href:"https://www.youtube.com/watch?v=sTtmpFIaFqc", time:"8 min" },
-      { id:"film-dinner", title:"The Dinner After", creator:"Matty Crawford · ALTER", vibe:"Family unease / grief", desc:"A family dinner feels just a little off, until the reason for the awkwardness begins to surface.", href:"https://www.youtube.com/watch?v=-PZqZ4O4IBs", time:"13 min" },
-      { id:"film-separation", title:"The Separation", creator:"Robert Morgan", vibe:"Surreal stop-motion", desc:"A strange, handcrafted nightmare with the unsettling feel of a forgotten fable.", href:"https://www.youtube.com/watch?v=ltIG3v_ySuU", time:"10 min" },
-      { id:"film-cat-hands", title:"The Cat with Hands", creator:"Robert Morgan", vibe:"Uncanny folk tale", desc:"A dark little stop-motion story with a wonderfully odd, old-story feeling.", href:"https://www.youtube.com/watch?v=n4PR9NZlAB4", time:"4 min" },
-      { id:"film-madame", title:"Madame Tutli-Putli", creator:"Chris Lavis & Maciek Szczerbowski", vibe:"Eerie animated journey", desc:"A night train becomes its own tiny, uncanny world in this beautifully strange animation.", href:"https://vimeo.com/132744351", time:"18 min" },
-      { id:"film-sound", title:"The Sound", creator:"Waterhouse Films", vibe:"Lonely-house dread", desc:"An isolated man can’t escape a strange noise in this Poe-inspired short.", href:"https://www.youtube.com/watch?v=Q4WljvdXfFc", time:"12 min" }
+    const cannons = [
+      { id:"cannon-w1-3", label:"World 1 · 1-3", world:"World 1", level:"1-3" },
+      { id:"cannon-w2-6", label:"World 2 · 2-6", world:"World 2", level:"2-6" },
+      { id:"cannon-w3-ghost", label:"World 3 · Ghost House", world:"World 3", level:"Ghost House" },
+      { id:"cannon-w4-tower", label:"World 4 · Tower", world:"World 4", level:"Tower" },
+      { id:"cannon-w5-ghost", label:"World 5 · Ghost House", world:"World 5", level:"Ghost House" },
+      { id:"cannon-w6-6", label:"World 6 · 6-6", world:"World 6", level:"6-6" }
     ];
 
-    const secondaryFilms = [
-      { id:"film-chair", title:"The Chair", creator:"Curry Barker", vibe:"Haunted object / ambiguity", desc:"An antique chair makes one home feel increasingly wrong.", href:"https://www.youtube.com/watch?v=mhazCS14Tas", time:"24 min" },
-      { id:"film-box", title:"Other Side of the Box", creator:"Caleb J. Phillips · ALTER", vibe:"Slow-build object horror", desc:"A mysterious package turns an ordinary living room into a place nobody wants to look away from.", href:"https://www.youtube.com/watch?v=TGZg1YqXv9o", time:"16 min" },
-      { id:"film-knocking", title:"There Comes a Knocking", creator:"Ryan Connolly · Film Riot", vibe:"Ghostly / grief", desc:"An antique door opens onto something that should have stayed on the other side.", href:"https://www.youtube.com/watch?v=EHlxqe2HRRk", time:"9 min" },
-      { id:"film-rickety", title:"The Rickety Man", creator:"Cameron Gallagher", vibe:"Folk horror / grief", desc:"A family’s grief takes a strange turn when the children meet something in the woods.", href:"https://www.youtube.com/watch?v=hn8irbOxyr8", time:"16 min" },
-      { id:"film-milk-teeth", title:"Milk Teeth", creator:"Felipe Vargas · ALTER", vibe:"Dark fairy tale", desc:"A shadowy creature visits an orphanage in this grim, storybook-like short.", href:"https://www.youtube.com/watch?v=wtecRgmowFk", time:"12 min" },
-      { id:"film-curve", title:"Curve", creator:"Tim Egan", vibe:"Tense / uncanny", desc:"A woman clings to a smooth surface above a dark drop. Minimal, physical, and nerve-tightening.", href:"https://www.youtube.com/watch?v=2dD3Fawk4y0", time:"10 min" },
-      { id:"film-clayman", title:"The Clayman", creator:"Bryan Lewandowski · Crypt TV", vibe:"Uncanny creation", desc:"An artist makes something that may have plans of its own.", href:"https://www.youtube.com/watch?v=lhLrYZe4I1k", time:"10 min" },
-      { id:"film-conduit", title:"The Conduit", creator:"Conor Soucy · ALTER", vibe:"Retro-tech / grief", desc:"A séance device promises to reconnect the living and the dead.", href:"https://www.youtube.com/watch?v=pCc_dhI2ao4", time:"15 min" },
-      { id:"film-whisperer", title:"The Whisperer", creator:"Danny Donahue", vibe:"Home-alone whispers", desc:"A girl hears strange whispering while home alone at night.", href:"https://www.youtube.com/watch?v=UgG2-gcWjt4", time:"3 min" },
-      { id:"film-shut-eye", title:"Shut Eye", creator:"Robert Gregson · ALTER", vibe:"Sleep paralysis / shadows", desc:"A recovering addict is haunted by sleep-paralysis episodes and silhouetted figures. Darker and more intense.", href:"https://www.youtube.com/watch?v=OX9oy5QXEck", time:"16 min" },
-      { id:"film-lonesome", title:"The Lonesome Thing", creator:"Danny Donahue", vibe:"Quiet haunting", desc:"A man tries to convince a spirit to leave his house. A very short, odd little haunting.", href:"https://www.youtube.com/watch?v=4i64KBemwcE", time:"2 min" },
-      { id:"film-every-night", title:"Every Night I See Them", creator:"Ryan Godoy", vibe:"Sleep / supernatural dread", desc:"A man does everything he can to stay awake and escape what may happen when he falls asleep.", href:"https://www.youtube.com/watch?v=Gp8BkYMoPdQ", time:"5 min" },
-      { id:"film-veil", title:"The Veil", creator:"Sam Evenson · Grimoire Horror", vibe:"Shower-curtain paranoia", desc:"A woman notices a sinister presence that can only be seen through her shower curtain.", href:"https://www.youtube.com/watch?v=YxPoLtsse2c", time:"4 min" },
-      { id:"film-door-woods", title:"The Door in the Woods", creator:"Joey Greene · Crypt TV", vibe:"Folk / forest dread", desc:"Some doors are closed for a reason. A rural, folklore-flavored pick.", href:"https://www.youtube.com/watch?v=pgsr2iL2wBs", time:"14 min" },
-      { id:"film-canis", title:"CANIS", creator:"Marc Riba & Anna Solanas", vibe:"Puppet animation / dread", desc:"A boy survives in an isolated house besieged by stray dogs. No dialogue, just uncanny handmade atmosphere.", href:"https://vimeo.com/186276666", time:"17 min" },
-      { id:"film-sandman", title:"The Sandman", creator:"Paul Berry", vibe:"Stop-motion nightmare", desc:"A beautifully crafted, very strange stop-motion bedtime story with a dark fairy-tale feel.", href:"https://www.youtube.com/watch?v=Wjm5fJ78vmw", time:"9 min" },
-      { id:"film-backwater", title:"The Backwater Gospel", creator:"Bo Mathorne", vibe:"Gothic animation", desc:"A dusty town waits for a supernatural visitor in this grim, stylized animated short.", href:"https://www.youtube.com/watch?v=vVkDrIacHJM", time:"10 min" },
-      { id:"film-black-hole", title:"The Black Hole", creator:"Phil & Olly", vibe:"Uncanny / darkly funny", desc:"A late-night copier mishap becomes a quietly unsettling little fable.", href:"https://www.youtube.com/watch?v=qqdnqCaqbZw", time:"3 min" },
-      { id:"film-dont-peek", title:"Don’t Peek", creator:"Julian Terry", vibe:"Game-world uncanny", desc:"A late-night game starts to feel a little too connected to the real room.", href:"https://www.youtube.com/watch?v=S51jIrunYuY", time:"7 min" },
-      { id:"film-static", title:"Mama Bear", creator:"Curry Barker · That’s a Bad Idea", vibe:"Doppelgänger unease", desc:"A strange phone call leads a man to suspect someone exactly like him is inside his home.", href:"https://www.youtube.com/watch?v=k0YYzEXSmE0", time:"5 min" }
+    const films = [
+      { id:"portrait-god", title:"Portrait of God", creator:"Dylan Clark", time:"7 min", mood:"Cosmic unease", note:"A classroom presentation takes an unnerving turn toward the unknowable.", href:"https://www.youtube.com/watch?v=BI9fKfX5V68" },
+      { id:"ballerina", title:"The Ballerina", creator:"Social House Films", time:"8 min", mood:"Mirror uncanny", note:"A dancer rehearses alone while her reflection starts to feel wrong.", href:"https://www.youtube.com/watch?v=sTtmpFIaFqc" },
+      { id:"tuck-me-in", title:"Tuck Me In", creator:"Ignacio Rodó", time:"1 min", mood:"Bedtime uncanny", note:"A tiny bedtime routine becomes a very compact ghost story.", href:"https://www.youtube.com/watch?v=Bd6iqpufdMY" },
+      { id:"dollmaker", title:"The Dollmaker", creator:"Al Lougher · ALTER", time:"9 min", mood:"Dark-fairy-tale unease", note:"A grieving couple find an unsettling use for a handmade doll.", href:"https://www.youtube.com/watch?v=OqSmb3n0j8o" },
+      { id:"moonlight-man", title:"The Moonlight Man", creator:"Danny Donahue", time:"8 min", mood:"Nighttime creature encounter", note:"A woman spots a strange figure waiting in the dark by her car.", href:"https://www.youtube.com/watch?v=qKpLOfgwpsU" },
+      { id:"rasp", title:"Rasp", creator:"Danny Donahue", time:"Short film", mood:"Doorstep mystery", note:"Something unexpected arrives at a man’s door late at night.", href:"https://www.youtube.com/watch?v=C-WiEAQC8yg" },
+      { id:"frostbite", title:"Frostbite", creator:"Danny Donahue", time:"Short film", mood:"Snowbound folklore", note:"An 1890s mountain man encounters something in the winter wilderness.", href:"https://www.youtube.com/watch?v=8S7uLzHC5PU" },
+      { id:"blue-door", title:"The Blue Door", creator:"Paul Taylor · ALTER", time:"Short film", mood:"Unsettling workplace ghost story", note:"A nurse starts a new job where one door may be better left shut.", href:"https://www.youtube.com/watch?v=vVvoJfuDuSg" },
+      { id:"man-in-woods", title:"There’s a Man in the Woods", creator:"Jacob Streilein", time:"4 min", mood:"Animated rumor / uneasy fable", note:"A school rumor grows into a wonderfully strange animated story.", href:"https://vimeo.com/93052696" },
+      { id:"maiden", title:"The Maiden", creator:"Michael Chaves", time:"9 min", mood:"Abandoned-house dread", note:"A real-estate agent tries to prepare a deserted mansion for a buyer.", href:"https://vimeo.com/163109217" },
+      { id:"smiling-man", title:"2AM: The Smiling Man", creator:"Michael Evans", time:"4 min", mood:"Late-night encounter", note:"A walk home takes an uncanny turn when a stranger appears.", href:"https://www.youtube.com/watch?v=_u6Tt3PqIfQ" },
+      { id:"la-noria", title:"La Noria", creator:"Carlos Baena · ALTER", time:"Short animation", mood:"Animated grief and dark creatures", note:"A grieving boy encounters strange creatures in a richly made animated tale.", href:"https://www.youtube.com/watch?v=omsgfpbUrmA" },
+      { id:"shhh", title:"Shhh", creator:"Freddy Chávez Olmos & Shervin Shoghian · ALTER", time:"11 min", mood:"Monster dark-fairy tale", note:"A bullied boy uses his drawings and imagination to face a nighttime monster.", href:"https://www.youtube.com/watch?v=lJgzE1IknRI" },
+      { id:"creep", title:"Creep", creator:"Stuart Stanton", time:"Short film", mood:"Atmospheric / unseen things", note:"A deliberately atmospheric little story about what might be moving in the dark.", href:"https://vimeo.com/116140485" },
+      { id:"separation", title:"The Separation", creator:"Robert Morgan", time:"10 min", mood:"Surreal stop-motion", note:"A handcrafted, uncanny little nightmare with the feel of a lost fable.", href:"https://www.youtube.com/watch?v=ltIG3v_ySuU" },
+      { id:"cat-hands", title:"The Cat with Hands", creator:"Robert Morgan", time:"4 min", mood:"Odd folk tale", note:"A short stop-motion story told like a strange warning from long ago.", href:"https://www.youtube.com/watch?v=n4PR9NZlAB4" },
+      { id:"the-sound", title:"The Sound", creator:"Waterhouse Films", time:"12 min", mood:"Sound-led dread", note:"A lonely house and one persistent noise shape this Poe-inspired short.", href:"https://www.youtube.com/watch?v=Q4WljvdXfFc" },
+      { id:"every-night", title:"Every Night I See Them", creator:"Ryan Godoy", time:"5 min", mood:"Sleepy supernatural dread", note:"One man tries to stay awake and avoid what comes with sleep.", href:"https://www.youtube.com/watch?v=Gp8BkYMoPdQ" },
+      { id:"black-hole", title:"The Black Hole", creator:"Phil & Olly", time:"3 min", mood:"Uncanny dark comedy", note:"A late-night copier mishap becomes a neat, unsettling little fable.", href:"https://www.youtube.com/watch?v=qqdnqCaqbZw" },
+      { id:"lonesome-thing", title:"The Lonesome Thing", creator:"Danny Donahue", time:"2 min", mood:"Odd little haunting", note:"A man tries to persuade a spirit to leave his house.", href:"https://www.youtube.com/watch?v=4i64KBemwcE" }
     ];
 
-    const snackyOption = {
-      id:"snacky", title:"Eat a snacky", wheel:"SNACKY", note:"Snack break! Pick something crunchy, sweet, salty, or suspiciously shaped.", emoji:"🍿", repeatable:true, section:"snacky"
-    };
-    const filmOptions = [...primaryFilms, ...secondaryFilms];
-    const allOptions = [...activities, ...filmOptions, snackyOption];
-    const byId = new Map(allOptions.map(option => [option.id, option]));
-    const wheelColors = { mario:"#ef5f7e", film:"#8b6ed5", snacky:"#ed9f4c" };
-    const weightedWheel = ["mario","mario","mario","mario","film","film","film","film","snacky","snacky"];
-    let state = loadState();
-    let wheelRotation = 0;
-    let spinLocked = false;
-
+    function blankState() { return { marioUsed: [], filmUsed: [], cannonUsed: [] }; }
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (saved && saved.picks && Array.isArray(saved.history)) return saved;
-      } catch (_) { /* Storage may be unavailable for local files; the page still works in memory. */ }
-      return { picks: {}, history: [] };
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return blankState();
+        const parsed = JSON.parse(raw);
+        return {
+          marioUsed: Array.isArray(parsed.marioUsed) ? parsed.marioUsed.filter(id => courses.some(item => item.id === id)) : [],
+          filmUsed: Array.isArray(parsed.filmUsed) ? parsed.filmUsed.filter(id => films.some(item => item.id === id)) : [],
+          cannonUsed: Array.isArray(parsed.cannonUsed) ? parsed.cannonUsed.filter(id => cannons.some(item => item.id === id)) : []
+        };
+      } catch { return blankState(); }
     }
+    let state = loadState();
+    let marioRotation = 0;
+    let filmRotation = 0;
+    let marioSpinning = false;
+    let filmSpinning = false;
+    const marioCanvas = document.getElementById("mario-wheel");
+    const filmCanvas = document.getElementById("film-wheel");
+
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) { /* Keep this session working without storage. */ }
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch { /* Page remains usable when storage is blocked. */ }
     }
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-    }
-    function isPicked(option) { return !option.repeatable && Number(state.picks[option.id] || 0) > 0; }
-    function availableOptions() { return allOptions.filter(option => !isPicked(option)); }
-    function availableFilms() { return filmOptions.filter(option => !isPicked(option)); }
-    function weightedSlots() { return weightedWheel.filter(category => category !== "film" || availableFilms().length > 0); }
-    function choose(optionId, source = "button") {
-      const option = byId.get(optionId);
-      if (!option || (isPicked(option) && !option.repeatable)) return false;
-      state.picks[option.id] = Number(state.picks[option.id] || 0) + 1;
-      state.history.unshift({ id: option.id, title: option.title, time: Date.now(), source });
-      state.history = state.history.slice(0, 18);
-      saveState();
-      renderState();
-      showWinner(option);
-      return true;
-    }
-    function showWinner(option) {
-      const isMario = option.id === "mario";
-      const isSnacky = option.id === "snacky";
-      const count = Number(state.picks[option.id] || 1);
-      document.getElementById("winner-title").textContent = isMario ? `Super Mario Bros. Wii · Round ${count}` : isSnacky ? `Eat a snacky · Round ${count}` : option.title;
-      document.getElementById("winner-note").textContent = option.note || option.desc || "A very good Saturday-evening choice.";
-      const currentLink = document.getElementById("winner-link");
-      if (currentLink) currentLink.remove();
-      if (option.href) {
-        const link = document.createElement("a");
-        link.id = "winner-link"; link.href = option.href; link.target = "_blank"; link.rel = "noopener";
-        link.textContent = option.id === "mario" ? "Open Mario ↗" : "Open this short film ↗";
-        document.getElementById("winner").append(link);
-      }
-    }
-    function renderWheel(slots = weightedSlots()) {
-      const group = document.getElementById("wheel-slices");
-      group.replaceChildren();
-      const total = Math.max(slots.length, 1);
-      slots.forEach((category, index) => {
-        const start = -90 + index * 360 / total;
-        const end = -90 + (index + 1) * 360 / total;
-        const startRad = start * Math.PI / 180;
-        const endRad = end * Math.PI / 180;
-        const x1 = 150 + 139 * Math.cos(startRad), y1 = 150 + 139 * Math.sin(startRad);
-        const x2 = 150 + 139 * Math.cos(endRad), y2 = 150 + 139 * Math.sin(endRad);
-        const largeArc = end - start > 180 ? 1 : 0;
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("class", "slice");
-        path.setAttribute("d", `M 150 150 L ${x1.toFixed(2)} ${y1.toFixed(2)} A 139 139 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`);
-        path.setAttribute("fill", wheelColors[category]);
-        group.append(path);
+    function drawWheel(canvas, labels, options = {}) {
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const center = size / 2;
+      const radius = center - 5;
+      const angle = Math.PI * 2 / labels.length;
+      const colors = options.colors || ["#5a465f", "#3d5945", "#856045", "#4b516b", "#715667", "#58684e", "#634a59"];
+      ctx.clearRect(0, 0, size, size);
+      labels.forEach((label, index) => {
+        const start = -Math.PI / 2 + index * angle;
+        const end = start + angle;
+        ctx.beginPath(); ctx.moveTo(center, center); ctx.arc(center, center, radius, start, end); ctx.closePath();
+        ctx.fillStyle = Array.isArray(options.colors) ? options.colors[index] : colors[index % colors.length];
+        ctx.fill(); ctx.strokeStyle = "rgba(255,247,229,.88)"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.save(); ctx.translate(center, center); ctx.rotate(start + angle / 2);
+        const labelRadius = options.labelRadius || radius * .69;
+        ctx.translate(labelRadius, 0);
+        if (start + angle / 2 > Math.PI / 2 && start + angle / 2 < Math.PI * 1.5) ctx.rotate(Math.PI);
+        const fontSize = options.fontSize || (labels.length > 14 ? 12 : labels.length > 10 ? 15 : 18);
+        ctx.font = `900 ${fontSize}px ui-rounded, system-ui, sans-serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff8ed";
+        ctx.shadowColor = "rgba(0,0,0,.38)"; ctx.shadowBlur = 3;
+        ctx.fillText(label, 0, 0, options.maxWidth || radius * .52);
+        ctx.restore();
       });
-      document.getElementById("wheel").style.transform = `rotate(${wheelRotation}deg)`;
-      const filmCount = availableFilms().length;
-      document.getElementById("remaining-count").textContent = filmCount
-        ? `Odds: Mario 40% · film 40% (${filmCount} left) · snacky 20%`
-        : `All films picked · Mario ⅔ · snacky ⅓`;
+      ctx.beginPath(); ctx.arc(center, center, radius, 0, Math.PI * 2); ctx.strokeStyle = "#f4e9d4"; ctx.lineWidth = 5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(center, center, 39, 0, Math.PI * 2); ctx.fillStyle = "#211b27"; ctx.fill(); ctx.strokeStyle = "#f4d7a1"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = "#f4d7a1"; ctx.font = "900 14px ui-rounded, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(options.hub || "SPIN", center, center);
     }
-    function activityCard(option, isHorror = false) {
-      const count = Number(state.picks[option.id] || 0);
-      const status = option.repeatable ? (count ? `Played ${count} time${count === 1 ? "" : "s"} · stays in the spinner` : "Always in the spinner") : (count ? "Already picked" : "In the spinner");
-      return `<article class="activity-card ${isHorror ? "horror-card" : ""}" data-option-card="${escapeHtml(option.id)}">
-        <div class="activity-emoji" aria-hidden="true">${escapeHtml(option.emoji || "✨")}</div>
-        <h3>${escapeHtml(option.title)}</h3><p>${escapeHtml(option.note)}</p>
-        ${isHorror ? `<div class="creepy-bits">${(option.tags || []).map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
-        <button type="button" class="pick-button" data-pick-id="${escapeHtml(option.id)}" ${isPicked(option) ? "disabled" : ""}>${option.repeatable ? "Pick this round" : isPicked(option) ? "Picked ✓" : "Pick this"}</button>
-        <span class="status-text">${escapeHtml(status)}</span></article>`;
+    function animateTo(canvas, index, total, type, done) {
+      const anglePer = 360 / total;
+      const current = type === "mario" ? marioRotation : filmRotation;
+      const targetRemainder = (360 - ((index + .5) * anglePer)) % 360;
+      const offset = (targetRemainder - (current % 360) + 360) % 360;
+      const next = current + 5 * 360 + offset;
+      if (type === "mario") marioRotation = next; else filmRotation = next;
+      canvas.style.transform = `rotate(${next}deg)`;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(done, reduced ? 30 : 4650);
     }
-    function filmCard(film, index, secondary = false) {
-      const picked = isPicked(film);
-      const link = film.href;
-      const number = secondary ? `EXTRA ${String(index + 1).padStart(2,"0")}` : `PICK ${String(index + 1).padStart(2,"0")}`;
-      return `<article class="film-card" data-option-card="${escapeHtml(film.id)}">
-        <div class="film-top"><span class="film-number">${number}</span><span class="film-number">${escapeHtml(film.time || "Short")}</span></div>
-        <span class="film-vibe">${escapeHtml(film.vibe || "Creepy short")}</span>
-        <h3>${escapeHtml(film.title)}</h3><p class="film-meta">${escapeHtml(film.creator || "Short film")}</p>
-        <p>${escapeHtml(film.desc)}</p>
-        <div class="film-actions"><a class="watch-link" href="${escapeHtml(link)}" target="_blank" rel="noopener">Watch / find it ↗</a>
-          <button class="pick-button ${picked ? "picked" : ""}" type="button" data-pick-id="${escapeHtml(film.id)}" ${picked ? "disabled" : ""}>${picked ? "Picked ✓" : "Pick this film"}</button></div>
-        <span class="status-text">${picked ? "Already picked" : "In the spinner"}</span>
-      </article>`;
+    function statChip(text) { const el = document.createElement("span"); el.className = "stat-chip"; el.textContent = text; return el; }
+    function updateMarioUI() {
+      const unused = courses.filter(item => !state.marioUsed.includes(item.id));
+      const stats = document.getElementById("mario-stats"); stats.replaceChildren(statChip(`${unused.length} courses left`), statChip(`${state.marioUsed.length} picked`));
+      document.getElementById("spin-mario").disabled = marioSpinning || unused.length === 0;
+      document.getElementById("spin-mario").textContent = unused.length === 0 ? "All 19 courses picked" : marioSpinning ? "Spinning…" : "🍄 Spin for a course";
+      document.getElementById("mario-history-count").textContent = `${state.marioUsed.length} of ${courses.length}`;
+      const history = document.getElementById("mario-history");
+      history.replaceChildren();
+      const usedCourses = courses.filter(item => state.marioUsed.includes(item.id));
+      if (!usedCourses.length) { const empty = document.createElement("span"); empty.className = "history-empty"; empty.textContent = "Nothing picked yet"; history.append(empty); }
+      usedCourses.forEach(item => { const chip = document.createElement("span"); chip.className = "history-chip"; chip.textContent = item.label; history.append(chip); });
+      renderCueLibrary();
+      document.getElementById("reset-all").disabled = marioSpinning || filmSpinning;
     }
-    function renderCards() {
-      document.getElementById("primary-films").innerHTML = primaryFilms.map((film, index) => filmCard(film, index)).join("");
-      document.getElementById("secondary-films").innerHTML = secondaryFilms.map((film, index) => filmCard(film, index, true)).join("");
+    function renderCueLibrary() {
+      const root = document.getElementById("cue-library"); root.replaceChildren();
+      [7, 8].forEach(world => {
+        const heading = document.createElement("div"); heading.className = "world-label"; heading.textContent = `World ${world}`; root.append(heading);
+        const list = document.createElement("div"); list.className = "cue-list";
+        courses.filter(item => item.world === world).forEach(item => {
+          const row = document.createElement("div"); row.className = `cue-row${state.marioUsed.includes(item.id) ? " is-used" : ""}`;
+          const level = document.createElement("div"); level.className = "cue-level"; level.textContent = item.label.replace("World ", "");
+          const text = document.createElement("div"); text.className = "cue-text"; text.textContent = `${item.motif}. ${item.cue}`;
+          const mark = document.createElement("div"); mark.className = "cue-mark"; mark.textContent = state.marioUsed.includes(item.id) ? "Picked" : "Ready";
+          row.append(level, text, mark); list.append(row);
+        });
+        root.append(list);
+      });
     }
-    function renderState() {
-      renderCards();
-      const count = Number(state.picks.mario || 0);
-      document.getElementById("mario-count").textContent = count ? `Mario has come up ${count} time${count === 1 ? "" : "s"} · next level is always in the mix.` : "Next level is always in the mix.";
-      const snackCount = Number(state.picks.snacky || 0);
-      document.getElementById("snacky-count").textContent = snackCount ? `Snacky has come up ${snackCount} time${snackCount === 1 ? "" : "s"} · stays in the 20% slice.` : "Snacky stays in the 20% slice.";
-      const history = document.getElementById("history-list");
-      if (!state.history.length) history.innerHTML = `<span class="history-empty">Nothing yet. The possibilities are endless.</span>`;
-      else history.innerHTML = state.history.slice(0, 8).map(item => `<span class="history-chip">${escapeHtml(item.title)}${item.id === "mario" ? ` · #${Number(state.picks.mario || 1) - state.history.filter(x => x.id === "mario").findIndex(x => x === item)}` : ""}</span>`).join("");
-      renderWheel();
+    function showMarioResult(course) {
+      const box = document.getElementById("mario-result"); box.replaceChildren();
+      const label = document.createElement("p"); label.className = "result-label"; label.textContent = "Next course · sip cue";
+      const title = document.createElement("h4"); title.textContent = course.label;
+      const meta = document.createElement("p"); meta.textContent = course.motif;
+      const cue = document.createElement("p"); cue.textContent = course.cue;
+      box.append(label, title, meta, cue);
     }
-    function randomIndex(length) {
-      if (window.crypto && crypto.getRandomValues) {
-        const value = new Uint32Array(1); crypto.getRandomValues(value); return value[0] % length;
-      }
-      return Math.floor(Math.random() * length);
-    }
-    function spin() {
-      if (spinLocked) return;
-      const slots = weightedSlots();
-      if (!slots.length) return;
-      spinLocked = true;
-      const winnerIndex = randomIndex(slots.length);
-      const category = slots[winnerIndex];
-      const winner = category === "mario" ? byId.get("mario") : category === "snacky" ? snackyOption : availableFilms()[randomIndex(availableFilms().length)];
-      renderWheel(slots);
-      const total = slots.length;
-      const sectorCenter = -90 + (winnerIndex + .5) * 360 / total;
-      const delta = ((-90 - sectorCenter) % 360 + 360) % 360;
-      const nextRotation = wheelRotation + 360 * 5 + delta;
-      const wheel = document.getElementById("wheel");
-      document.getElementById("spin-button").disabled = true;
-      document.getElementById("winner-title").textContent = "The possibilities are tumbling…";
-      document.getElementById("winner-note").textContent = "The wheel is rolling the 40 / 40 / 20 odds.";
-      requestAnimationFrame(() => { wheel.style.transform = `rotate(${nextRotation}deg)`; });
-      window.setTimeout(() => {
-        wheelRotation = nextRotation;
-        choose(winner.id, "spinner");
-        spinLocked = false;
-        document.getElementById("spin-button").disabled = false;
-      }, 4550);
+    function spinMario() {
+      if (marioSpinning) return;
+      const unused = courses.filter(item => !state.marioUsed.includes(item.id));
+      if (!unused.length) return;
+      marioSpinning = true; updateMarioUI();
+      const course = unused[Math.floor(Math.random() * unused.length)];
+      const index = courses.findIndex(item => item.id === course.id);
+      state.marioUsed.push(course.id); saveState(); updateMarioUI();
+      animateTo(marioCanvas, index, courses.length, "mario", () => {
+        showMarioResult(course); marioSpinning = false; updateMarioUI();
+      });
     }
 
-    document.getElementById("play-mario").addEventListener("click", () => choose("mario", "Mario button"));
-    document.getElementById("spin-button").addEventListener("click", spin);
-    document.getElementById("reset-button").addEventListener("click", () => {
-      state = { picks: {}, history: [] }; saveState();
-      document.getElementById("winner-title").textContent = "The wheel is ready again!";
-      document.getElementById("winner-note").textContent = "Every option is back in the mix. Mario is still here for the next level.";
-      const link = document.getElementById("winner-link"); if (link) link.remove();
-      renderState();
-    });
-    document.addEventListener("click", event => {
-      const button = event.target.closest("[data-pick-id]");
-      if (button) choose(button.dataset.pickId, "activity card");
-      const jump = event.target.closest("[data-scroll]");
-      if (jump) document.getElementById(jump.dataset.scroll)?.scrollIntoView({ behavior:"smooth", block:"start" });
-    });
-    renderState();
+    function filmSegments() {
+      return ["FILM", "FILM", "FILM", "FILM", "FILM", "FILM", "FILM", "FILM", "CANNON", "CANNON"];
+    }
+    function updateFilmWheel() {
+      const filmsLeft = films.filter(item => !state.filmUsed.includes(item.id)).length;
+      const cannonsLeft = cannons.filter(item => !state.cannonUsed.includes(item.id)).length;
+      const labels = filmSegments();
+      if (!filmsLeft) labels.fill("CANNON");
+      if (!cannonsLeft) labels.fill("FILM");
+      drawWheel(filmCanvas, labels, { colors: labels.map(label => label === "FILM" ? "#735e82" : "#8b6546"), fontSize: 15, labelRadius: 142, hub: "NIGHT" });
+    }
+    function updateFilmUI() {
+      const filmsLeft = films.filter(item => !state.filmUsed.includes(item.id)).length;
+      const cannonsLeft = cannons.filter(item => !state.cannonUsed.includes(item.id)).length;
+      const stats = document.getElementById("film-stats"); stats.replaceChildren(statChip(`${filmsLeft} films left`), statChip(`${cannonsLeft} cannon levels left`));
+      document.getElementById("spin-film").disabled = filmSpinning || (!filmsLeft && !cannonsLeft);
+      document.getElementById("spin-film").textContent = (!filmsLeft && !cannonsLeft) ? "Every pick is done" : filmSpinning ? "Spinning…" : "🎞️ Spin the film wheel";
+      document.getElementById("film-history-count").textContent = `${state.filmUsed.length} films · ${state.cannonUsed.length} cannons`;
+      const history = document.getElementById("film-history"); history.replaceChildren();
+      const pickedFilms = films.filter(item => state.filmUsed.includes(item.id));
+      const pickedCannons = cannons.filter(item => state.cannonUsed.includes(item.id));
+      if (!pickedFilms.length && !pickedCannons.length) { const empty = document.createElement("span"); empty.className = "history-empty"; empty.textContent = "Nothing picked yet"; history.append(empty); }
+      [...pickedFilms.map(x => x.title), ...pickedCannons.map(x => x.label)].forEach(title => { const chip = document.createElement("span"); chip.className = "history-chip"; chip.textContent = title; history.append(chip); });
+      renderFilmList(); updateFilmWheel();
+      document.getElementById("reset-all").disabled = marioSpinning || filmSpinning;
+    }
+    function markFilm(id) {
+      if (!state.filmUsed.includes(id)) { state.filmUsed.push(id); saveState(); updateFilmUI(); }
+    }
+    function renderFilmList() {
+      const root = document.getElementById("film-list"); root.replaceChildren();
+      films.forEach((film, index) => {
+        const row = document.createElement("article"); row.className = `film-row${state.filmUsed.includes(film.id) ? " is-used" : ""}`;
+        const number = document.createElement("div"); number.className = "film-num"; number.textContent = String(index + 1).padStart(2, "0");
+        const info = document.createElement("div"); info.className = "film-info";
+        const title = document.createElement("h4"); title.className = "film-title"; title.textContent = film.title;
+        const meta = document.createElement("div"); meta.className = "film-meta"; meta.innerHTML = `${escapeHTML(film.creator)} · ${escapeHTML(film.time)} · <span class="mood">${escapeHTML(film.mood)}</span><br>${escapeHTML(film.note)}`;
+        info.append(title, meta);
+        const link = document.createElement("a"); link.className = `watch-link${state.filmUsed.includes(film.id) ? " visited" : ""}`; link.href = film.href; link.target = "_blank"; link.rel = "noopener"; link.textContent = state.filmUsed.includes(film.id) ? "Picked ↗" : "Watch direct ↗";
+        link.addEventListener("click", () => markFilm(film.id));
+        row.append(number, info, link); root.append(row);
+      });
+    }
+    function escapeHTML(value) { return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char])); }
+    function showFilmResult(item) {
+      const box = document.getElementById("film-result"); box.replaceChildren();
+      const label = document.createElement("p"); label.className = "result-label"; label.textContent = "The next pick";
+      const title = document.createElement("h4");
+      const desc = document.createElement("p");
+      if (item.kind === "film") {
+        title.textContent = item.data.title;
+        desc.textContent = `${item.data.mood} · ${item.data.time}. ${item.data.note}`;
+        const link = document.createElement("a"); link.href = item.data.href; link.target = "_blank"; link.rel = "noopener"; link.textContent = "Open this short film ↗"; link.addEventListener("click", () => markFilm(item.data.id));
+        box.append(label, title, desc, link);
+      } else {
+        title.textContent = item.data.label;
+        desc.textContent = "Cannon hunt. Find this course’s secret exit and follow it to the Warp Cannon. No hints here. This level is retired from the wheel now.";
+        box.append(label, title, desc);
+      }
+    }
+    function spinFilm() {
+      if (filmSpinning) return;
+      const remainingFilms = films.filter(item => !state.filmUsed.includes(item.id));
+      const remainingCannons = cannons.filter(item => !state.cannonUsed.includes(item.id));
+      if (!remainingFilms.length && !remainingCannons.length) return;
+      filmSpinning = true; updateFilmUI();
+      let kind;
+      if (!remainingFilms.length) kind = "cannon";
+      else if (!remainingCannons.length) kind = "film";
+      else kind = Math.random() < .8 ? "film" : "cannon";
+      const pool = kind === "film" ? remainingFilms : remainingCannons;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      let wheelIndex;
+      if (kind === "film") wheelIndex = Math.floor(Math.random() * 8);
+      else wheelIndex = 8 + Math.floor(Math.random() * 2);
+      if (kind === "film") state.filmUsed.push(chosen.id); else state.cannonUsed.push(chosen.id);
+      saveState(); updateFilmUI();
+      animateTo(filmCanvas, wheelIndex, 10, "film", () => {
+        showFilmResult({ kind, data: chosen }); filmSpinning = false; updateFilmUI();
+      });
+    }
+
+    function resetAll() {
+      if (marioSpinning || filmSpinning) return;
+      if (!window.confirm("Reset every Mario, film, and cannon pick for a fresh night?")) return;
+      state = blankState(); saveState();
+      marioRotation = 0; filmRotation = 0;
+      marioCanvas.style.transition = "none"; filmCanvas.style.transition = "none";
+      marioCanvas.style.transform = "rotate(0deg)"; filmCanvas.style.transform = "rotate(0deg)";
+      window.requestAnimationFrame(() => { marioCanvas.style.transition = ""; filmCanvas.style.transition = ""; });
+      document.getElementById("mario-result").innerHTML = '<p class="result-label">The course card</p><h4>Ready when you are</h4><p>Spin for a level and its one-of-a-kind cue.</p>';
+      document.getElementById("film-result").innerHTML = '<p class="result-label">The next pick</p><h4>The reel is waiting</h4><p>Spin to draw one film or one cannon course.</p>';
+      updateMarioUI(); updateFilmUI();
+    }
+
+    document.getElementById("spin-mario").addEventListener("click", spinMario);
+    document.getElementById("spin-film").addEventListener("click", spinFilm);
+    document.getElementById("reset-all").addEventListener("click", resetAll);
+    drawWheel(marioCanvas, courses.map(item => item.short), { hub:"MARIO", fontSize:12, labelRadius:148, maxWidth:48 });
+    updateMarioUI(); updateFilmUI();
   </script>
 </body>
 </html>
