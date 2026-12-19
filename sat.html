@@ -220,7 +220,7 @@
         <nav class="jump-row" aria-label="Jump to a section">
           <a href="#mario">🍄 Mario sip game</a>
           <a href="#films">🎞️ Films &amp; mystery wheel</a>
-          <a href="#shorts">🕯️ All 20 short films</a>
+          <a href="#shorts">🕯️ Short film list</a>
         </nav>
       </div>
       <svg class="hero-art" viewBox="0 0 360 330" role="img" aria-labelledby="seal-title seal-desc" xmlns="http://www.w3.org/2000/svg">
@@ -262,7 +262,7 @@
           <span class="tag">⭐ 19 courses · no repeats until reset</span>
           <a class="secondary-button" href="https://bedford-captured-tcp-pacific.trycloudflare.com/" target="_blank" rel="noopener">Open the game ↗</a>
         </div>
-        <div class="mario-warning"><span aria-hidden="true">🌙</span><span><strong>Keep it gentle.</strong> Alcohol is optional. Each course allows one small sip at most, only the first time its cue happens. Take a water break after every three courses, and skip any cue you don’t want.</span></div>
+        <div class="mario-warning"><span aria-hidden="true">🌙</span><span><strong>Keep it gentle.</strong> Alcohol is optional. Take one small sip when the cue happens, up to three sips per course. Space them out by at least one minute. If the cue never happens, no sip is needed. Take a water break after every three courses, and skip any cue you don’t want.</span></div>
         <div class="spinner-layout">
           <div class="wheel-column">
             <div class="wheel-wrap" aria-label="Mario course spinner">
@@ -286,7 +286,7 @@
           </div>
         </div>
         <div class="cue-library">
-          <div class="cue-head"><h3>Every course gets its own cue</h3><p>Each line is tied to a course feature. Only the first trigger counts.</p></div>
+          <div class="cue-head"><h3>Every course gets its own cue</h3><p>Each line is tied to a course feature. Count up to three triggers per course, at least one minute apart.</p></div>
           <div id="cue-library"></div>
         </div>
       </div>
@@ -323,7 +323,7 @@
         </div>
 
         <div class="film-ledger" id="shorts">
-          <h3>Twenty little films, all in one list</h3>
+          <h3>Short films, all in one list</h3>
           <p>Hand-picked narrative shorts, stop-motion stories, eerie fables, and a few tense ones. The list leans uncanny and atmospheric. A couple have startling moments. Each title opens its direct video page.</p>
           <div class="film-list" id="film-list"></div>
         </div>
@@ -349,25 +349,25 @@
     const MARIO_URL = "https://bedford-captured-tcp-pacific.trycloudflare.com/";
 
     const courses = [
-      { id:"w7-1", world:7, label:"World 7-1", short:"7·1", motif:"Swaying footholds", cue:"Take one tiny sip the first time someone has to wait for a swaying foothold to swing back before jumping." },
-      { id:"w7-2", world:7, label:"World 7-2", short:"7·2", motif:"Water Balls in the sky", cue:"Take one tiny sip the first time a player swims through a floating Water Ball." },
-      { id:"w7-3", world:7, label:"World 7-3", short:"7·3", motif:"Mushroom platforms and Fuzzies", cue:"Take one tiny sip when a Fuzzy rides past while someone is crossing a mushroom foothold." },
-      { id:"w7-tower", world:7, label:"World 7-Tower", short:"7·T", motif:"Rising Tilt Lift", cue:"Take one tiny sip when the remote-controlled lift reaches a new section with a player still aboard." },
-      { id:"w7-ghost", world:7, label:"World 7-Ghost House", short:"7·GH", motif:"Broozers and barrels", cue:"Take one tiny sip the first time a Broozer punches through a barrel." },
-      { id:"w7-4", world:7, label:"World 7-4", short:"7·4", motif:"Tilt lifts and colorful pipes", cue:"Take one tiny sip the first time a switch-operated lift changes direction while someone is riding it." },
-      { id:"w7-5", world:7, label:"World 7-5", short:"7·5", motif:"Foo fog", cue:"Take one tiny sip the first time a Foo’s fog rolls across the screen." },
-      { id:"w7-6", world:7, label:"World 7-6", short:"7·6", motif:"Para-Beetles", cue:"Take one tiny sip the first time someone uses a Para-Beetle as a stepping stone." },
-      { id:"w7-castle", world:7, label:"World 7-Castle", short:"7·C", motif:"Skewers from above and below", cue:"Take one tiny sip the first time a giant Skewer slams down or shoots up." },
-      { id:"w8-1", world:8, label:"World 8-1", short:"8·1", motif:"Poison fog and lava rocks", cue:"Take one tiny sip when the first lava rock drops close by as the poison fog closes in." },
-      { id:"w8-2", world:8, label:"World 8-2", short:"8·2", motif:"Spinning platforms and spiked balls", cue:"Take one tiny sip when a spiked ball rolls by and you make it safely across a spinning platform." },
-      { id:"w8-3", world:8, label:"World 8-3", short:"8·3", motif:"Bobbing footholds and lava waves", cue:"Take one tiny sip when a lava wave passes beneath you during a jump." },
-      { id:"w8-tower", world:8, label:"World 8-Tower", short:"8·T", motif:"Moving platforms and Fire Bars", cue:"Take one tiny sip the first time a Fire Bar sweeps past the platform you’re on." },
-      { id:"w8-4", world:8, label:"World 8-4", short:"8·4", motif:"Dark underwater cave", cue:"Take one tiny sip when you use an enemy’s glow to find the way forward." },
-      { id:"w8-5", world:8, label:"World 8-5", short:"8·5", motif:"Auto-scroll line lifts", cue:"Take one tiny sip the first time the Wii Remote turns a line lift while someone is riding it." },
-      { id:"w8-6", world:8, label:"World 8-6", short:"8·6", motif:"Volcano and rising lava", cue:"Take one tiny sip the first time the rising lava reaches the level of your platform." },
-      { id:"w8-7", world:8, label:"World 8-7", short:"8·7", motif:"Bone coaster and fire pillars", cue:"Take one tiny sip the first time you dodge a fire pillar while riding the bone coaster." },
-      { id:"w8-airship", world:8, label:"World 8-Airship", short:"8·A", motif:"Screws move the platforms", cue:"Take one tiny sip the first time a screw shifts a platform while someone is standing on it." },
-      { id:"w8-castle", world:8, label:"World 8-Bowser’s Castle", short:"8·BC", motif:"Bone lifts over lava and Bowser", cue:"Take one tiny sip when the first bone lift carries you over the lava." }
+      { id:"w7-1", world:7, label:"World 7-1", short:"7·1", motif:"Swaying footholds", cue:"Sip when either player falls off a moving block." },
+      { id:"w7-2", world:7, label:"World 7-2", short:"7·2", motif:"Water Balls in the sky", cue:"Sip when either player gets hit by a Chain Chomp or loses a life." },
+      { id:"w7-3", world:7, label:"World 7-3", short:"7·3", motif:"Mushroom platforms and Fuzzies", cue:"Sip when either player gets hit by a Fuzzy or falls." },
+      { id:"w7-tower", world:7, label:"World 7-Tower", short:"7·T", motif:"Rising Tilt Lift", cue:"Sip when either player falls off the rising lift or gets hit by an enemy." },
+      { id:"w7-ghost", world:7, label:"World 7-Ghost House", short:"7·GH", motif:"Broozers and barrels", cue:"Sip when either player gets hit by a Broozer or falls." },
+      { id:"w7-4", world:7, label:"World 7-4", short:"7·4", motif:"Tilt lifts and colorful pipes", cue:"Sip when either player falls off a tilt platform or gets hit by a Bullet Bill." },
+      { id:"w7-5", world:7, label:"World 7-5", short:"7·5", motif:"Foo fog", cue:"Sip when either player gets hit by a Mini Goomba or falls in the fog." },
+      { id:"w7-6", world:7, label:"World 7-6", short:"7·6", motif:"Para-Beetles", cue:"Sip when either player misses a Para-Beetle and falls." },
+      { id:"w7-castle", world:7, label:"World 7-Castle", short:"7·C", motif:"Skewers from above and below", cue:"Sip when either player gets hit by a Skewer or loses a life." },
+      { id:"w8-1", world:8, label:"World 8-1", short:"8·1", motif:"Poison fog and lava rocks", cue:"Sip when either player gets hit by a lava rock or caught by the fog." },
+      { id:"w8-2", world:8, label:"World 8-2", short:"8·2", motif:"Spinning platforms and spiked balls", cue:"Sip when either player gets hit by a spiked ball or falls." },
+      { id:"w8-3", world:8, label:"World 8-3", short:"8·3", motif:"Bobbing footholds and lava waves", cue:"Sip when either player falls into the lava or gets caught by a wave." },
+      { id:"w8-tower", world:8, label:"World 8-Tower", short:"8·T", motif:"Moving platforms and Fire Bars", cue:"Sip when either player gets hit by a Fire Bar or falls." },
+      { id:"w8-4", world:8, label:"World 8-4", short:"8·4", motif:"Dark underwater cave", cue:"Sip when either player gets hit by an enemy in the dark cave." },
+      { id:"w8-5", world:8, label:"World 8-5", short:"8·5", motif:"Auto-scroll line lifts", cue:"Sip when either player falls off a tilt lift or gets hit by an enemy." },
+      { id:"w8-6", world:8, label:"World 8-6", short:"8·6", motif:"Volcano and rising lava", cue:"Sip when either player gets hit by an enemy or caught by the rising lava." },
+      { id:"w8-7", world:8, label:"World 8-7", short:"8·7", motif:"Bone coaster and fire pillars", cue:"Sip when either player falls off the bone coaster or gets hit by fire." },
+      { id:"w8-airship", world:8, label:"World 8-Airship", short:"8·A", motif:"Screws move the platforms", cue:"Sip when either player gets hit by a cannonball or falls." },
+      { id:"w8-castle", world:8, label:"World 8-Bowser’s Castle", short:"8·BC", motif:"Bone lifts over lava and Bowser", cue:"Sip when either player falls off a bone lift or gets hit by Bowser." }
     ];
 
     const cannons = [
@@ -391,12 +391,10 @@
       { id:"man-in-woods", title:"There’s a Man in the Woods", creator:"Jacob Streilein", time:"4 min", mood:"Animated rumor / uneasy fable", note:"A school rumor grows into a wonderfully strange animated story.", href:"https://vimeo.com/93052696" },
       { id:"maiden", title:"The Maiden", creator:"Michael Chaves", time:"9 min", mood:"Abandoned-house dread", note:"A real-estate agent tries to prepare a deserted mansion for a buyer.", href:"https://vimeo.com/163109217" },
       { id:"smiling-man", title:"2AM: The Smiling Man", creator:"Michael Evans", time:"4 min", mood:"Late-night encounter", note:"A walk home takes an uncanny turn when a stranger appears.", href:"https://www.youtube.com/watch?v=_u6Tt3PqIfQ" },
-      { id:"la-noria", title:"La Noria", creator:"Carlos Baena · ALTER", time:"Short animation", mood:"Animated grief and dark creatures", note:"A grieving boy encounters strange creatures in a richly made animated tale.", href:"https://www.youtube.com/watch?v=omsgfpbUrmA" },
-      { id:"shhh", title:"Shhh", creator:"Freddy Chávez Olmos & Shervin Shoghian · ALTER", time:"11 min", mood:"Monster dark-fairy tale", note:"A bullied boy uses his drawings and imagination to face a nighttime monster.", href:"https://www.youtube.com/watch?v=lJgzE1IknRI" },
+      { id:"shhh", title:"Shhh", creator:"Freddy Chávez Olmos & Shervin Shoghian · ALTER", time:"9 min", mood:"Monster dark-fairy tale", note:"A bullied boy uses his drawings and imagination to face a nighttime monster.", href:"https://www.youtube.com/watch?v=lJgzE1IknRI" },
       { id:"creep", title:"Creep", creator:"Stuart Stanton", time:"Short film", mood:"Atmospheric / unseen things", note:"A deliberately atmospheric little story about what might be moving in the dark.", href:"https://vimeo.com/116140485" },
       { id:"separation", title:"The Separation", creator:"Robert Morgan", time:"10 min", mood:"Surreal stop-motion", note:"A handcrafted, uncanny little nightmare with the feel of a lost fable.", href:"https://www.youtube.com/watch?v=ltIG3v_ySuU" },
       { id:"cat-hands", title:"The Cat with Hands", creator:"Robert Morgan", time:"4 min", mood:"Odd folk tale", note:"A short stop-motion story told like a strange warning from long ago.", href:"https://www.youtube.com/watch?v=n4PR9NZlAB4" },
-      { id:"the-sound", title:"The Sound", creator:"Waterhouse Films", time:"12 min", mood:"Sound-led dread", note:"A lonely house and one persistent noise shape this Poe-inspired short.", href:"https://www.youtube.com/watch?v=Q4WljvdXfFc" },
       { id:"every-night", title:"Every Night I See Them", creator:"Ryan Godoy", time:"5 min", mood:"Sleepy supernatural dread", note:"One man tries to stay awake and avoid what comes with sleep.", href:"https://www.youtube.com/watch?v=Gp8BkYMoPdQ" },
       { id:"black-hole", title:"The Black Hole", creator:"Phil & Olly", time:"3 min", mood:"Uncanny dark comedy", note:"A late-night copier mishap becomes a neat, unsettling little fable.", href:"https://www.youtube.com/watch?v=qqdnqCaqbZw" },
       { id:"lonesome-thing", title:"The Lonesome Thing", creator:"Danny Donahue", time:"2 min", mood:"Odd little haunting", note:"A man tries to persuade a spirit to leave his house.", href:"https://www.youtube.com/watch?v=4i64KBemwcE" }
