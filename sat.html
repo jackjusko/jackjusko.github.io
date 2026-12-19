@@ -212,14 +212,14 @@
       <div class="hero-copy">
         <div class="eyebrow">✦ Friday evening · lights low · vibes spooky ✦</div>
         <h1>Jack <em>&amp;</em> Avantika’s<br>Friday night</h1>
-        <p>A cozy little haunt for two. Pick a Mario course, spin for a short film or a secret-cannon quest, and let the seal keep watch.</p>
+        <p>A cozy little haunt for two. Pick a Mario course, spin for a short film or a mystery pick, and let the seal keep watch.</p>
         <div class="hero-actions">
           <a class="primary-button" href="https://bedford-captured-tcp-pacific.trycloudflare.com/" target="_blank" rel="noopener">🎮 Play Super Mario Bros. Wii</a>
           <a class="secondary-button" href="#mario">Go to the level spinner ↓</a>
         </div>
         <nav class="jump-row" aria-label="Jump to a section">
           <a href="#mario">🍄 Mario sip game</a>
-          <a href="#films">🎞️ Films &amp; cannon wheel</a>
+          <a href="#films">🎞️ Films &amp; mystery wheel</a>
           <a href="#shorts">🕯️ All 20 short films</a>
         </nav>
       </div>
@@ -294,29 +294,29 @@
 
     <section class="section" id="films" aria-labelledby="film-heading">
       <div class="section-heading">
-        <div><span class="tag">🕯️ A little eerie, a little cozy</span><h2 id="film-heading">The film-or-cannon spinner</h2></div>
-        <p>With both pools available, the odds are 80% for a short film and 20% for a cannon hunt. Picks are retired as they come up.</p>
+        <div><span class="tag">🕯️ A little eerie, a little cozy</span><h2 id="film-heading">The film-or-mystery spinner</h2></div>
+        <p id="film-odds">With both pools available, the odds are 80% for a short film and 20% for a mystery pick. Picks are retired as they come up.</p>
       </div>
       <div class="panel film-panel">
         <div class="spinner-layout">
           <div class="wheel-column">
-            <div class="wheel-wrap" aria-label="Film and cannon spinner">
+            <div class="wheel-wrap" aria-label="Film and mystery spinner">
               <div class="pointer" aria-hidden="true"></div>
-              <canvas id="film-wheel" class="wheel" width="440" height="440" role="img" aria-label="Spinner weighted eight to two for film or cannon hunt"></canvas>
+              <canvas id="film-wheel" class="wheel" width="440" height="440" role="img" aria-label="Spinner weighted eight to two for short film or hidden mystery"></canvas>
             </div>
-            <div class="wheel-legend" aria-hidden="true"><span><i class="legend-dot legend-film"></i> Short film</span><span><i class="legend-dot legend-cannon"></i> Cannon hunt</span></div>
+            <div class="wheel-legend" aria-hidden="true"><span><i class="legend-dot legend-film"></i> Short film</span><span><i class="legend-dot legend-cannon"></i> <span id="mystery-legend">???</span></span></div>
           </div>
           <div class="spin-copy">
-            <div class="kicker">A short story or a secret path</div>
+            <div class="kicker">A short story or a mystery pick</div>
             <h3>What’s next in the dark?</h3>
-            <p>A cannon result names only the world and course. Find its secret exit yourselves. No location hints or spoilers.</p>
+            <p id="film-blurb">Spin to draw one short film or one mystery pick.</p>
             <button class="spin-button" id="spin-film" type="button">🎞️ Spin the film wheel</button>
             <div class="stats" id="film-stats" aria-live="polite"></div>
             <div class="result" id="film-result" aria-live="polite">
-              <p class="result-label">The next pick</p><h4>The reel is waiting</h4><p>Spin to draw one film or one cannon course.</p>
+              <p class="result-label">The next pick</p><h4>The reel is waiting</h4><p>Spin to draw one short film or one mystery pick.</p>
             </div>
             <div class="history">
-              <div class="history-head"><strong>Already picked</strong><span id="film-history-count">0 films · 0 cannons</span></div>
+              <div class="history-head"><strong>Already picked</strong><span id="film-history-count">0 films · 0 ???</span></div>
               <div class="history-list" id="film-history"><span class="history-empty">Nothing picked yet</span></div>
             </div>
           </div>
@@ -338,8 +338,8 @@
       Mario fact-checking<br>
       <a href="https://www.mariowiki.com/World_7_(New_Super_Mario_Bros._Wii)" target="_blank" rel="noopener">World 7 course list</a> ·
       <a href="https://www.mariowiki.com/World_8_(New_Super_Mario_Bros._Wii)" target="_blank" rel="noopener">World 8 course list</a> ·
-      <a href="https://mario.mtwildwood.net/nsmb-wii/courses/" target="_blank" rel="noopener">Course gimmicks from the Prima guide</a> ·
-      <a href="https://www.mariowiki.com/Warp_Cannon" target="_blank" rel="noopener">Warp Cannon course list</a>
+      <a href="https://mario.mtwildwood.net/nsmb-wii/courses/" target="_blank" rel="noopener">Course gimmicks from the Prima guide</a><span id="cannon-source-wrap" hidden> ·
+      <a id="cannon-source" href="https://www.mariowiki.com/Warp_Cannon" target="_blank" rel="noopener">Warp Cannon course list</a></span>
     </div>
   </main>
   <footer class="shell">Made for Jack &amp; Avantika, with one seal on night watch 🦭</footer>
@@ -402,16 +402,18 @@
       { id:"lonesome-thing", title:"The Lonesome Thing", creator:"Danny Donahue", time:"2 min", mood:"Odd little haunting", note:"A man tries to persuade a spirit to leave his house.", href:"https://www.youtube.com/watch?v=4i64KBemwcE" }
     ];
 
-    function blankState() { return { marioUsed: [], filmUsed: [], cannonUsed: [] }; }
+    function blankState() { return { marioUsed: [], filmUsed: [], cannonUsed: [], cannonRevealed: false }; }
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return blankState();
         const parsed = JSON.parse(raw);
+        const cannonUsed = Array.isArray(parsed.cannonUsed) ? parsed.cannonUsed.filter(id => cannons.some(item => item.id === id)) : [];
         return {
           marioUsed: Array.isArray(parsed.marioUsed) ? parsed.marioUsed.filter(id => courses.some(item => item.id === id)) : [],
           filmUsed: Array.isArray(parsed.filmUsed) ? parsed.filmUsed.filter(id => films.some(item => item.id === id)) : [],
-          cannonUsed: Array.isArray(parsed.cannonUsed) ? parsed.cannonUsed.filter(id => cannons.some(item => item.id === id)) : []
+          cannonUsed,
+          cannonRevealed: typeof parsed.cannonRevealed === "boolean" ? parsed.cannonRevealed : cannonUsed.length > 0
         };
       } catch { return blankState(); }
     }
@@ -519,23 +521,35 @@
     }
 
     function filmSegments() {
-      return ["FILM", "FILM", "FILM", "FILM", "FILM", "FILM", "FILM", "FILM", "CANNON", "CANNON"];
+      return ["FILM", "FILM", "FILM", "FILM", "FILM", "FILM", "FILM", "FILM", state.cannonRevealed ? "CANNON" : "???", state.cannonRevealed ? "CANNON" : "???"];
     }
     function updateFilmWheel() {
       const filmsLeft = films.filter(item => !state.filmUsed.includes(item.id)).length;
       const cannonsLeft = cannons.filter(item => !state.cannonUsed.includes(item.id)).length;
       const labels = filmSegments();
-      if (!filmsLeft) labels.fill("CANNON");
+      if (!filmsLeft) labels.fill(state.cannonRevealed ? "CANNON" : "???");
       if (!cannonsLeft) labels.fill("FILM");
       drawWheel(filmCanvas, labels, { colors: labels.map(label => label === "FILM" ? "#735e82" : "#8b6546"), fontSize: 15, labelRadius: 142, hub: "NIGHT" });
     }
     function updateFilmUI() {
       const filmsLeft = films.filter(item => !state.filmUsed.includes(item.id)).length;
       const cannonsLeft = cannons.filter(item => !state.cannonUsed.includes(item.id)).length;
-      const stats = document.getElementById("film-stats"); stats.replaceChildren(statChip(`${filmsLeft} films left`), statChip(`${cannonsLeft} cannon levels left`));
+      const stats = document.getElementById("film-stats"); stats.replaceChildren(statChip(`${filmsLeft} films left`), statChip(state.cannonRevealed ? `${cannonsLeft} cannon levels left` : `${cannonsLeft} ??? picks left`));
+      document.getElementById("film-heading").textContent = state.cannonRevealed ? "The film-or-cannon spinner" : "The film-or-mystery spinner";
+      document.getElementById("film-odds").textContent = state.cannonRevealed
+        ? "With both pools available, the odds are 80% for a short film and 20% for a cannon hunt. Picks are retired as they come up."
+        : "With both pools available, the odds are 80% for a short film and 20% for a mystery pick. The question marks explain themselves if one lands. Picks are retired as they come up.";
+      document.getElementById("film-blurb").textContent = state.cannonRevealed
+        ? "A film result opens a short film. A cannon result names the world and course, then it’s up to you to find the secret exit. No location hints."
+        : "A film result opens a short film. The other result is sealed until it lands. Give the wheel a spin to see what the question marks mean.";
+      document.getElementById("mystery-legend").textContent = state.cannonRevealed ? "Cannon hunt" : "???";
+      filmCanvas.setAttribute("aria-label", state.cannonRevealed ? "Spinner weighted eight to two for short film or cannon hunt" : "Spinner weighted eight to two for short film or hidden mystery");
+      document.getElementById("cannon-source-wrap").hidden = !state.cannonRevealed;
       document.getElementById("spin-film").disabled = filmSpinning || (!filmsLeft && !cannonsLeft);
       document.getElementById("spin-film").textContent = (!filmsLeft && !cannonsLeft) ? "Every pick is done" : filmSpinning ? "Spinning…" : "🎞️ Spin the film wheel";
-      document.getElementById("film-history-count").textContent = `${state.filmUsed.length} films · ${state.cannonUsed.length} cannons`;
+      document.getElementById("film-history-count").textContent = state.cannonRevealed
+        ? `${state.filmUsed.length} films · ${state.cannonUsed.length} cannon hunts`
+        : `${state.filmUsed.length} films · ${state.cannonUsed.length} ???`;
       const history = document.getElementById("film-history"); history.replaceChildren();
       const pickedFilms = films.filter(item => state.filmUsed.includes(item.id));
       const pickedCannons = cannons.filter(item => state.cannonUsed.includes(item.id));
@@ -573,8 +587,9 @@
         const link = document.createElement("a"); link.href = item.data.href; link.target = "_blank"; link.rel = "noopener"; link.textContent = "Open this short film ↗"; link.addEventListener("click", () => markFilm(item.data.id));
         box.append(label, title, desc, link);
       } else {
-        title.textContent = item.data.label;
-        desc.textContent = "Cannon hunt. Find this course’s secret exit and follow it to the Warp Cannon. No hints here. This level is retired from the wheel now.";
+        label.textContent = item.newlyRevealed ? "The mystery is revealed" : "Cannon hunt · no-repeat course";
+        title.textContent = `Cannon hunt · ${item.data.label}`;
+        desc.textContent = "Find this course’s secret exit and follow it to the Warp Cannon. No location hints. This level is retired from the wheel now.";
         box.append(label, title, desc);
       }
     }
@@ -593,10 +608,14 @@
       let wheelIndex;
       if (kind === "film") wheelIndex = Math.floor(Math.random() * 8);
       else wheelIndex = 8 + Math.floor(Math.random() * 2);
-      if (kind === "film") state.filmUsed.push(chosen.id); else state.cannonUsed.push(chosen.id);
-      saveState(); updateFilmUI();
       animateTo(filmCanvas, wheelIndex, 10, "film", () => {
-        showFilmResult({ kind, data: chosen }); filmSpinning = false; updateFilmUI();
+        if (kind === "film") {
+          if (!state.filmUsed.includes(chosen.id)) state.filmUsed.push(chosen.id);
+        } else if (!state.cannonUsed.includes(chosen.id)) state.cannonUsed.push(chosen.id);
+        const newlyRevealed = kind === "cannon" && !state.cannonRevealed;
+        if (newlyRevealed) state.cannonRevealed = true;
+        saveState();
+        showFilmResult({ kind, data: chosen, newlyRevealed }); filmSpinning = false; updateFilmUI();
       });
     }
 
@@ -609,7 +628,7 @@
       marioCanvas.style.transform = "rotate(0deg)"; filmCanvas.style.transform = "rotate(0deg)";
       window.requestAnimationFrame(() => { marioCanvas.style.transition = ""; filmCanvas.style.transition = ""; });
       document.getElementById("mario-result").innerHTML = '<p class="result-label">The course card</p><h4>Ready when you are</h4><p>Spin for a level and its one-of-a-kind cue.</p>';
-      document.getElementById("film-result").innerHTML = '<p class="result-label">The next pick</p><h4>The reel is waiting</h4><p>Spin to draw one film or one cannon course.</p>';
+      document.getElementById("film-result").innerHTML = '<p class="result-label">The next pick</p><h4>The reel is waiting</h4><p>Spin to draw one short film or one mystery pick.</p>';
       updateMarioUI(); updateFilmUI();
     }
 
